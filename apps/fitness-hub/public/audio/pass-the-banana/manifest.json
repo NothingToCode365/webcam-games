@@ -1,0 +1,74 @@
+{
+  "kit": "Pass the Banana - Monkey Moves Family Relay Audio Kit (Kit 4)",
+  "universe": "Messy Monkeys",
+  "game": "Pass the Banana",
+  "hub": "Monkey Moves",
+  "version": 1,
+  "sample_rate_hz": 48000,
+  "preferred_loop_format": "ogg (Opus; avoids AAC encoder padding)",
+  "tracks": {
+    "bgm_pass_banana_loop": {
+      "role": "bgm",
+      "loop": true,
+      "duration_s": 29.538,
+      "preferred_web": "web/bgm_pass_banana_loop.ogg",
+      "fallback_web": "web/bgm_pass_banana_loop.m4a",
+      "master_wav": "src/bgm_pass_banana_loop.wav",
+      "description": "Upbeat 130 BPM samba/marimba family relay groove (seamless loop)"
+    },
+    "sfx_step_boost": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 0.24,
+      "preferred_web": "web/sfx_step_boost.ogg",
+      "fallback_web": "web/sfx_step_boost.m4a",
+      "master_wav": "src/sfx_step_boost.wav",
+      "description": "Bouncy marimba-pop + shaker pulse for run-in-place pace boost"
+    },
+    "sfx_lunge_hit": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 0.56,
+      "preferred_web": "web/sfx_lunge_hit.ogg",
+      "fallback_web": "web/sfx_lunge_hit.m4a",
+      "master_wav": "src/sfx_lunge_hit.wav",
+      "description": "Bright rising chord sparkle + agogo double-ding for hitting a lunge pad"
+    },
+    "sfx_barrier_bonk": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 0.48,
+      "preferred_web": "web/sfx_barrier_bonk.ogg",
+      "fallback_web": "web/sfx_barrier_bonk.m4a",
+      "master_wav": "src/sfx_barrier_bonk.wav",
+      "description": "Playful cartoon rubber-boing + hollow wood knock on barrier graze"
+    },
+    "sfx_leg_complete": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 1.05,
+      "preferred_web": "web/sfx_leg_complete.ogg",
+      "fallback_web": "web/sfx_leg_complete.m4a",
+      "master_wav": "src/sfx_leg_complete.wav",
+      "description": "Joyful 4-note ascending samba marimba + glockenspiel leg-complete chime"
+    },
+    "sfx_baton_pass": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 0.88,
+      "preferred_web": "web/sfx_baton_pass.ogg",
+      "fallback_web": "web/sfx_baton_pass.m4a",
+      "master_wav": "src/sfx_baton_pass.wav",
+      "description": "Cheerful airy swoosh + golden sparkle chime on Banana Baton hand-off"
+    },
+    "sfx_team_finish": {
+      "role": "sfx",
+      "loop": false,
+      "duration_s": 2.3,
+      "preferred_web": "web/sfx_team_finish.ogg",
+      "fallback_web": "web/sfx_team_finish.m4a",
+      "master_wav": "src/sfx_team_finish.wav",
+      "description": "Festive family relay finish fanfare with samba whistle, horns & claps"
+    }
+  }
+}

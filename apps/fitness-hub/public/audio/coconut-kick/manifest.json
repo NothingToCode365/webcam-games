@@ -1,0 +1,73 @@
+{
+  "kit": "Coconut Kick - Monkey Moves gameplay audio kit (Kit 5)",
+  "universe": "Messy Monkeys",
+  "game": "Coconut Kick",
+  "hub": "Monkey Moves",
+  "sample_rate_hz": 48000,
+  "notes": "Prefer .ogg (Opus) for seamless looping; .m4a (AAC-LC) provided as Safari/iOS fallback. All sounds synthesized procedurally with zero external samples.",
+  "tracks": {
+    "bgm_coconut_kick_loop": {
+      "type": "bgm",
+      "loop": true,
+      "duration_s": 30.968,
+      "preferred_web": "web/bgm_coconut_kick_loop.ogg",
+      "fallback_web": "web/bgm_coconut_kick_loop.m4a",
+      "master_wav": "src/bgm_coconut_kick_loop.wav",
+      "description": "Sunny G-major steel-drum & marimba tropical kickball loop (124 BPM, 16 bars, seamless)"
+    },
+    "sfx_ball_bounce": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.26,
+      "preferred_web": "web/sfx_ball_bounce.ogg",
+      "fallback_web": "web/sfx_ball_bounce.m4a",
+      "master_wav": "src/sfx_ball_bounce.wav",
+      "description": "Playful hollow rubber-coconut floor bounce"
+    },
+    "sfx_kick_thump": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.34,
+      "preferred_web": "web/sfx_kick_thump.ogg",
+      "fallback_web": "web/sfx_kick_thump.m4a",
+      "master_wav": "src/sfx_kick_thump.wav",
+      "description": "Punchy soccer-ball kick thump with upward swoosh"
+    },
+    "sfx_target_pop_5": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.48,
+      "preferred_web": "web/sfx_target_pop_5.ogg",
+      "fallback_web": "web/sfx_target_pop_5.m4a",
+      "master_wav": "src/sfx_target_pop_5.wav",
+      "description": "Cheerful bubble-pop + two-note steel-drum chime (+5)"
+    },
+    "sfx_target_pop_10": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.62,
+      "preferred_web": "web/sfx_target_pop_10.ogg",
+      "fallback_web": "web/sfx_target_pop_10.m4a",
+      "master_wav": "src/sfx_target_pop_10.wav",
+      "description": "Energetic rising four-note steel-drum sparkle chime (+10)"
+    },
+    "sfx_bonus_50_fanfare": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 1.45,
+      "preferred_web": "web/sfx_bonus_50_fanfare.ogg",
+      "fallback_web": "web/sfx_bonus_50_fanfare.m4a",
+      "master_wav": "src/sfx_bonus_50_fanfare.wav",
+      "description": "Celebratory tropical +50 BONUS! fanfare with claps"
+    },
+    "sfx_combo_cheer": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.72,
+      "preferred_web": "web/sfx_combo_cheer.ogg",
+      "fallback_web": "web/sfx_combo_cheer.m4a",
+      "master_wav": "src/sfx_combo_cheer.wav",
+      "description": "Uplifting rising steel-drum & marimba combo streak cheer"
+    }
+  }
+}

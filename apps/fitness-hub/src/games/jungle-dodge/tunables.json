@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "title": "Jungle Dodge - Monkey Moves obstacle course gameplay tunables",
+  "universe": "Messy Monkeys",
+  "game": "Jungle Dodge",
+  "hub": "Monkey Moves",
+  "inherits_from": "../hub/ui-tunables.json",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "coords": "pixels on the 1920x1080 stage unless marked normalized (0..1, origin top-left)",
+  "safe_zones": {
+    "tv_overscan_percent": 5,
+    "action_safe_px": {
+      "x": 96,
+      "y": 54,
+      "w": 1728,
+      "h": 972
+    },
+    "title_safe_px": {
+      "x": 192,
+      "y": 108,
+      "w": 1536,
+      "h": 864
+    },
+    "note": "HUD chrome and callouts stay inside action safe. Full-stage AR overlays (track, action line) may reach the stage edges."
+  },
+  "scrims": {
+    "espresso_scrim": "rgba(24, 18, 14, 0.72)",
+    "cream_pill": "rgba(255, 250, 240, 0.92)",
+    "outline": "#2D1B10",
+    "drop_shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 5,
+      "color": "rgba(24, 18, 14, 0.45)"
+    }
+  },
+  "player_colors": {
+    "P1": "#FF6F61",
+    "P2": "#4FB3F6",
+    "P3": "#FFC93C",
+    "P4": "#5FD6A6"
+  },
+  "obstacle_color_coding": {
+    "duck": {
+      "meaning": "crouch under overhead gate",
+      "colors": [
+        "#FF9A3C",
+        "#FFC93C"
+      ],
+      "cue": "cue_duck_down"
+    },
+    "sidestep": {
+      "meaning": "step left/right around low barrier or blocked split-gate half",
+      "colors": [
+        "#FF6F4A",
+        "#FFD0BF"
+      ],
+      "cues": [
+        "cue_step_left",
+        "cue_step_right"
+      ]
+    },
+    "safe_opening": {
+      "meaning": "open half of a split gate",
+      "colors": [
+        "#5FD6A6",
+        "#2FA877"
+      ]
+    },
+    "clean_pass": "#4CCB63",
+    "bonk": "#E8503F"
+  },
+  "track": {
+    "projection": "linear in screen y: depth d = (y - vp_y) / (near_y - vp_y); x(y) = vp_x + (x_near - vp_x) * d",
+    "vanishing_point_px": [
+      960,
+      560
+    ],
+    "vanishing_point_normalized": [
+      0.5,
+      0.5185
+    ],
+    "far_edge_y_px": 640,
+    "near_edge_y_px": 1080,
+    "lane_edges_at_near_px": [
+      150,
+      690,
+      1230,
+      1770
+    ],
+    "lane_edges_at_near_normalized_x": [
+      0.0781,
+      0.3594,
+      0.6406,
+      0.9219
+    ],
+    "lane_edges_at_far_px": [
+      835.4,
+      918.5,
+      1001.5,
+      1084.6
+    ],
+    "lanes_left_to_right": [
+      "left",
+      "center",
+      "right"
+    ],
+    "lane_centers_at_action_line_px": {
+      "left": 555,
+      "center": 960,
+      "right": 1365
+    },
+    "lane_width_at_action_line_px": 405,
+    "lane_boundaries_by_y": {
+      "640": [
+        835.4,
+        918.5,
+        1001.5,
+        1084.6
+      ],
+      "700": [
+        741.9,
+        887.3,
+        1032.7,
+        1178.1
+      ],
+      "800": [
+        586.2,
+        835.4,
+        1084.6,
+        1333.8
+      ],
+      "900": [
+        430.4,
+        783.5,
+        1136.5,
+        1489.6
+      ],
+      "950": [
+        352.5,
+        757.5,
+        1162.5,
+        1567.5
+      ],
+      "1000": [
+        274.6,
+        731.5,
+        1188.5,
+        1645.4
+      ],
+      "1080": [
+        150,
+        690,
+        1230,
+        1770
+      ]
+    },
+    "obstacle_scale_formula": "scale = depth(baseline_y) * art_scale; art_scale = 1.08 for obs_crouch_gate (1500 px sprite widened to the 1620 px 3-lane near span), 1.0 for split gates, 0.95 for low barriers",
+    "obstacle_anchor": "bottom-center of sprite on (lane or span center x at baseline_y, baseline_y)",
+    "spawn_baseline_y_px": 640,
+    "despawn_baseline_y_px": 1070,
+    "obstacle_alpha_by_depth": {
+      "fade_in_from_y": 640,
+      "fade_in_to_y": 680,
+      "note": "obstacles fade in over the first 40 px of travel so they never pop at the far edge"
+    }
+  },
+  "action_line": {
+    "y_px": 950,
+    "y_normalized": 0.8796,
+    "strip_y_px": [
+      928,
+      972
+    ],
+    "lane_edges_px": [
+      352.5,
+      757.5,
+      1162.5,
+      1567.5
+    ],
+    "judge_window_px": {
+      "before": 30,
+      "after": 40,
+      "note": "an obstacle is judged while its baseline is within y 920..990"
+    },
+    "pulse_on_pass": {
+      "scale": 1,
+      "glow_alpha_boost": 0.35,
+      "duration_ms": 250
+    }
+  },
+  "player_tracking": {
+    "lane_source": "horizontal position of the hip midpoint (fallback: torso center)",
+    "crouch_source": "head (nose) height relative to the calibrated standing head height",
+    "calibration_reference": "standing pose captured during Monkey Moves standing calibration",
+    "lane_change_hysteresis": {
+      "boundary_margin_fraction_of_lane": 0.12,
+      "hold_ms": 120,
+      "note": "to enter a neighbouring lane the hip midpoint must cross the lane boundary by 12% of a lane width and stay there 120 ms; prevents flicker when standing on a line"
+    },
+    "crouch": {
+      "crouch_enter_ratio": 0.78,
+      "crouch_exit_ratio": 0.85,
+      "note": "crouched when head_y >= standing_head_y + (1 - ratio) * standing_body_height_px; enter at 0.78 (head dropped ~22% of body height), leave at 0.85",
+      "min_hold_ms": 100
+    },
+    "toddler_assist": {
+      "crouch_enter_ratio": 0.85,
+      "lane_margin_fraction": 0.08
+    }
+  },
+  "approach": {
+    "unit": "baseline y travel in px per second on the 1920x1080 stage (speed grows on screen as obstacles approach because of perspective)",
+    "model": "baseline_y(t) = spawn_y + v * t, v constant per obstacle; on-screen size = depth(baseline_y)",
+    "difficulties": {
+      "toddler_easy": {
+        "round_length_s": 60,
+        "travel_time_spawn_to_action_s": {
+          "start": 4.2,
+          "end": 3.2
+        },
+        "speed_px_per_s": {
+          "start": 73.8,
+          "end": 96.9
+        },
+        "curve": "linear over the round",
+        "telegraph_lead_s": 1.6
+      },
+      "family_standard": {
+        "round_length_s": 60,
+        "travel_time_spawn_to_action_s": {
+          "start": 3.2,
+          "end": 2
+        },
+        "speed_px_per_s": {
+          "start": 96.9,
+          "end": 155
+        },
+        "curve": "linear over the round, plus +4% per 5-streak (max +20%)",
+        "telegraph_lead_s": 1.2
+      }
+    }
+  },
+  "spawn_cadence": {
+    "difficulties": {
+      "toddler_easy": {
+        "gap_between_obstacles_s": {
+          "start": 3.6,
+          "end": 2.8
+        },
+        "min_gap_s": 2.6,
+        "obstacle_weights": {
+          "crouch_gate": 0.35,
+          "low_barrier_1lane": 0.45,
+          "low_barrier_2lane": 0.1,
+          "split_gate": 0.1
+        },
+        "no_repeat_same_action_more_than": 3
+      },
+      "family_standard": {
+        "gap_between_obstacles_s": {
+          "start": 2.8,
+          "end": 1.8
+        },
+        "min_gap_s": 1.6,
+        "obstacle_weights": {
+          "crouch_gate": 0.3,
+          "low_barrier_1lane": 0.35,
+          "low_barrier_2lane": 0.15,
+          "split_gate": 0.2
+        },
+        "no_repeat_same_action_more_than": 3
+      }
+    },
+    "rules": [
+      "Never spawn an obstacle that blocks all 3 lanes.",
+      "After a crouch gate, the next obstacle is never another crouch gate sooner than 2.0 s (time to stand back up).",
+      "low_barrier_2lane always leaves exactly one open lane; the sidestep cue points to it."
+    ]
+  },
+  "hit_rules": {
+    "crouch_gate": "clean if crouched at any moment inside the judge window; otherwise bonk",
+    "low_barrier": "clean if the player's lane is not covered by the barrier when it is judged; otherwise bonk",
+    "split_gate": "clean if the player is in the open half (left half = left lane + left half of center counted generously: hip x < 960 at the Action Line for left_open); otherwise bonk",
+    "invulnerability_after_bonk_ms": 1200,
+    "bonk_resets_streak": true,
+    "no_lives": true,
+    "note": "A bonk never ends the round; the round always runs the full timer."
+  },
+  "scoring": {
+    "clean_dodge_points": 10,
+    "streak_bonus_per_5": 5,
+    "streak_bonus_cap": 20,
+    "bonk_points": 0,
+    "formula": "points += 10 + min(20, 5 * floor(streak / 5)) on each clean dodge",
+    "fit_points": {
+      "effort_base": 60,
+      "per_clean_dodge": 1,
+      "clean_dodge_cap": 30,
+      "best_streak_bonus": "min(15, best_streak)",
+      "formula": "Fit Points = 60 + min(30, clean_dodges) + min(15, best_streak)",
+      "note": "Same Effort 60 + bonuses pattern as the hub results card; placeholders for tuning."
+    }
+  },
+  "multiplayer": {
+    "players": "1-2 recommended (each player uses their own 3-lane track half only if 2P is enabled later); default kit assumes a single tracked player in the center",
+    "note": "Placeholder: 2P split-track layout is not part of this kit."
+  },
+  "feedback_choreography": {
+    "clean": [
+      "0 ms: fx_pass_burst pops 0.4 -> 1.15 beside the player, fx_pass_check pops in at its center",
+      "80 ms: hud_callout_clean with '+10 CLEAN!' rises 40 px and fades",
+      "0-250 ms: Action Line glow pulses",
+      "total ~700 ms; sfx_duck_clean or sfx_dodge_clean"
+    ],
+    "bonk": [
+      "0 ms: fx_hit_leaf_puff expands 0.5 -> 1.2 at the contact point",
+      "40 ms: fx_hit_bonk_x pops in and wobbles +-8 degrees",
+      "120 ms: hud_callout_bonk 'BONK!' bounces in; obstacle wiggles",
+      "screen shake: none (toddler friendly)",
+      "total ~800 ms; sfx_bonk_hit; 1200 ms grace"
+    ],
+    "streak": "every 5 clean dodges: fx_streak_flame flares beside hud_pill_streak, sfx_streak_up"
+  },
+  "hud": {
+    "back_pill": {
+      "asset": "hud_pill_back",
+      "x": 96,
+      "y": 56
+    },
+    "timer_pill": {
+      "asset": "hud_pill_timer",
+      "center_x": 960,
+      "y": 54,
+      "text_offset_px": [
+        182,
+        50
+      ]
+    },
+    "streak_badge": {
+      "asset": "hud_pill_streak",
+      "right_x": 1824,
+      "y": 54
+    },
+    "dodges_pill": {
+      "asset": "hud_pill_dodges",
+      "gap_left_of_streak_px": 20,
+      "y": 54
+    }
+  },
+  "audio": {
+    "bgm": "audio/web/bgm_jungle_dodge_loop.ogg",
+    "sfx": {
+      "obstacle_passes": "sfx_gate_whoosh",
+      "clean_duck": "sfx_duck_clean",
+      "clean_sidestep": "sfx_dodge_clean",
+      "bonk": "sfx_bonk_hit",
+      "streak_up": "sfx_streak_up",
+      "telegraph": "sfx_warning_cue"
+    },
+    "shared": "countdown / back / results sounds from ../hub/audio/"
+  }
+}

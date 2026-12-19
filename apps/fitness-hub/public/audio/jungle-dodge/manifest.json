@@ -1,0 +1,108 @@
+{
+  "kit": "Jungle Dodge (Monkey Moves) - gameplay audio kit",
+  "universe": "Messy Monkeys",
+  "version": 1,
+  "generated_by": "build_audio.py",
+  "sample_rate": 48000,
+  "formats": {
+    "master": "WAV 48 kHz 24-bit stereo (src/)",
+    "web_primary": "OGG Opus 48 kHz (web/*.ogg)",
+    "web_fallback": "M4A AAC-LC 48 kHz (web/*.m4a)"
+  },
+  "codec_notes": {
+    "ogg": "Opus preferred for seamless loops.",
+    "m4a": "AAC-LC fallback; Safari/WebAudio honours edit lists."
+  },
+  "loudness": {
+    "bgm_target_lufs": -16.0,
+    "sfx_max_true_peak_dbtp": -1.0,
+    "measured": "see report.json"
+  },
+  "shared_hub_audio": "Countdown, Back, Fit Points and results sounds come from ../hub/audio/.",
+  "sounds": {
+    "bgm_jungle_dodge_loop": {
+      "kind": "bgm",
+      "loop": true,
+      "duration_s": 60.9524,
+      "default_volume": 0.76,
+      "event": "Jungle Dodge gameplay: upbeat rhythmic bongo / marimba obstacle run (C major, 126 BPM, 32 bars)",
+      "files": {
+        "wav": "src/bgm_jungle_dodge_loop.wav",
+        "ogg": "web/bgm_jungle_dodge_loop.ogg",
+        "m4a": "web/bgm_jungle_dodge_loop.m4a"
+      }
+    },
+    "sfx_gate_whoosh": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.55,
+      "default_volume": 0.6,
+      "event": "obstacle slides past the camera / passes the Action Line",
+      "files": {
+        "wav": "src/sfx_gate_whoosh.wav",
+        "ogg": "web/sfx_gate_whoosh.ogg",
+        "m4a": "web/sfx_gate_whoosh.m4a"
+      }
+    },
+    "sfx_duck_clean": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.6,
+      "default_volume": 0.8,
+      "event": "clean duck under a crouch gate",
+      "files": {
+        "wav": "src/sfx_duck_clean.wav",
+        "ogg": "web/sfx_duck_clean.ogg",
+        "m4a": "web/sfx_duck_clean.m4a"
+      }
+    },
+    "sfx_dodge_clean": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.55,
+      "default_volume": 0.8,
+      "event": "clean sidestep around a low barrier or through a split-gate opening",
+      "files": {
+        "wav": "src/sfx_dodge_clean.wav",
+        "ogg": "web/sfx_dodge_clean.ogg",
+        "m4a": "web/sfx_dodge_clean.m4a"
+      }
+    },
+    "sfx_bonk_hit": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.5,
+      "default_volume": 0.75,
+      "event": "playful hollow bamboo bonk on a hit (never harsh)",
+      "files": {
+        "wav": "src/sfx_bonk_hit.wav",
+        "ogg": "web/sfx_bonk_hit.ogg",
+        "m4a": "web/sfx_bonk_hit.m4a"
+      }
+    },
+    "sfx_streak_up": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.9,
+      "default_volume": 0.82,
+      "event": "streak increases (every 5 clean dodges)",
+      "files": {
+        "wav": "src/sfx_streak_up.wav",
+        "ogg": "web/sfx_streak_up.ogg",
+        "m4a": "web/sfx_streak_up.m4a"
+      }
+    },
+    "sfx_warning_cue": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.5,
+      "default_volume": 0.7,
+      "event": "telegraph cue when the next obstacle's direction cue appears",
+      "files": {
+        "wav": "src/sfx_warning_cue.wav",
+        "ogg": "web/sfx_warning_cue.ogg",
+        "m4a": "web/sfx_warning_cue.m4a"
+      }
+    }
+  }
+}

@@ -11,9 +11,7 @@ Each game lives in `apps/` as its own Vite + TypeScript package. Shared webcam, 
 | Messy Monkeys | `apps/messy-monkeys` | `5173` (dev) | `webcam.azizhome.net` |
 | Sled Surfers | `apps/sled-surfers` | `5174` (dev) | `webcam2.azizhome.net` |
 | Fruit Splash | `apps/fruit-splash` | `4175` (preview; dev is `5175`) | `fruit.azizhome.net` |
-| Monkey Moves / Fitness Hub | `apps/fitness-hub` | `4176` (preview) | `fitness.azizhome.net` |
-
-`apps/fitness-hub` (Monkey Moves) is coming next and is not in this tree yet. The root `dev:fitness-hub`, `build:fitness-hub`, and `test:fitness-hub` scripts are ready for that package.
+| Monkey Moves / Fitness Hub | `apps/fitness-hub` | `4176` (preview; dev is `5176`) | `fitness.azizhome.net` |
 
 ## Prerequisites
 
@@ -34,12 +32,14 @@ pnpm install
 pnpm dev:messy-monkeys    # http://localhost:5173/
 pnpm dev:sled-surfers     # http://localhost:5174/
 pnpm dev:fruit-splash     # http://localhost:5175/
+pnpm dev:fitness-hub      # http://localhost:5176/
 ```
 
-Fruit Splash is served in production from the static `dist/` build. Preview that build with:
+Fruit Splash and Fitness Hub are served in production from each app's static `dist/` build. Preview those builds with:
 
 ```sh
 pnpm --filter fruit-splash preview    # http://localhost:4175/
+pnpm --filter fitness-hub preview     # http://localhost:4176/
 ```
 
 Each app README covers camera, debug flags, and game-specific notes.
@@ -51,6 +51,7 @@ pnpm build                      # all workspace packages
 pnpm build:messy-monkeys
 pnpm build:sled-surfers
 pnpm build:fruit-splash
+pnpm build:fitness-hub
 ```
 
 ## Test and typecheck
@@ -60,6 +61,7 @@ pnpm test                       # all packages that define a test script (one ap
 pnpm test:messy-monkeys
 pnpm test:sled-surfers
 pnpm test:fruit-splash
+pnpm test:fitness-hub
 pnpm typecheck                  # tsc --noEmit in every package
 ```
 

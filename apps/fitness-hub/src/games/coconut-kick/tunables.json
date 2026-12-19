@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "title": "Coconut Kick - Monkey Moves live-camera AR gameplay tunables",
+  "universe": "Messy Monkeys",
+  "hub": "Monkey Moves",
+  "game": "Coconut Kick",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "coords": "pixels on the 1920x1080 stage unless marked normalized (0..1, origin top-left)",
+  "safe_zones": {
+    "tv_overscan_percent": 5,
+    "action_safe_px": {
+      "x": 96,
+      "y": 54,
+      "w": 1728,
+      "h": 972
+    },
+    "title_safe_px": {
+      "x": 192,
+      "y": 108,
+      "w": 1536,
+      "h": 864
+    }
+  },
+  "vertical_zones_px": {
+    "hud_top_band": {
+      "y_min": 54,
+      "y_max": 152
+    },
+    "target_airspace": {
+      "x_min": 180,
+      "x_max": 1740,
+      "y_min": 180,
+      "y_max": 620
+    },
+    "player_face_clear_band": {
+      "note": "Prefer placing targets above y=460 or flanking player head center by >= 180 px horizontally",
+      "min_horizontal_clearance_from_head_px": 180
+    },
+    "kick_zone_floor_arc": {
+      "y_min": 760,
+      "y_max": 1080,
+      "ellipse_center_px": [
+        960,
+        1085
+      ],
+      "outer_rx_px": 790,
+      "outer_ry_px": 325,
+      "turf_rx_px": 740,
+      "turf_ry_px": 294,
+      "active_kick_x_bounds_px": [
+        260,
+        1660
+      ]
+    }
+  },
+  "modes": {
+    "player_counts": [
+      1,
+      2
+    ],
+    "play_styles": [
+      "coop",
+      "competitive"
+    ],
+    "round_duration_s": 60,
+    "bonus_finale_start_remaining_s": 12
+  },
+  "difficulty_presets": {
+    "toddler_easy": {
+      "label": "Toddler Easy",
+      "max_active_balls": 2,
+      "ball_scale": 1.08,
+      "kick_hitbox_radius_px": 145,
+      "body_parts_enabled": [
+        "left_ankle",
+        "right_ankle",
+        "left_knee",
+        "right_knee",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "min_kick_speed_px_s": 210,
+      "aim_assist_cone_deg": 38,
+      "aim_assist_strength": 0.78,
+      "target_scale": {
+        "standard": 1.15,
+        "moving": 1.08,
+        "gold": 1.18
+      },
+      "moving_target_speed_px_s": 110,
+      "target_respawn_delay_s": 0.55,
+      "max_simultaneous_targets": 3
+    },
+    "family_standard": {
+      "label": "Family Standard",
+      "max_active_balls": 2,
+      "ball_scale": 0.96,
+      "kick_hitbox_radius_px": 115,
+      "body_parts_enabled": [
+        "left_ankle",
+        "right_ankle",
+        "left_knee",
+        "right_knee",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "min_kick_speed_px_s": 320,
+      "aim_assist_cone_deg": 24,
+      "aim_assist_strength": 0.52,
+      "target_scale": {
+        "standard": 0.96,
+        "moving": 0.94,
+        "gold": 1.05
+      },
+      "moving_target_speed_px_s": 195,
+      "target_respawn_delay_s": 0.4,
+      "max_simultaneous_targets": 4
+    }
+  },
+  "ball_physics": {
+    "gravity_px_s2": 1180,
+    "floor_bounce_y_px": 965,
+    "bounce_restitution": 0.84,
+    "idle_bounce_apex_y_px": 770,
+    "max_bounce_height_px": 210,
+    "kick_launch_speed_px_s": {
+      "min": 1150,
+      "max": 1650
+    },
+    "flight_time_to_target_s": {
+      "min": 0.34,
+      "max": 0.56
+    },
+    "golden_ball_spawn_chance": 0.2,
+    "golden_ball_guaranteed_in_finale": true,
+    "golden_ball_multiplier": 2
+  },
+  "targets": {
+    "standard": {
+      "asset": "target_bullseye_standard",
+      "base_radius_px": 98,
+      "points": 5,
+      "spawn_y_range_px": [
+        210,
+        560
+      ],
+      "bob_amplitude_px": 14,
+      "bob_period_s": 2.6
+    },
+    "moving": {
+      "asset": "target_bullseye_moving",
+      "base_radius_px": 94,
+      "points": 10,
+      "spawn_y_range_px": [
+        200,
+        480
+      ],
+      "patrol_x_range_px": [
+        240,
+        1680
+      ],
+      "bob_amplitude_px": 22,
+      "bob_period_s": 1.9
+    },
+    "gold_bonus": {
+      "asset": "target_bullseye_gold",
+      "base_radius_px": 118,
+      "points": 50,
+      "spawn_pos_px": [
+        960,
+        310
+      ],
+      "hover_x_amplitude_px": 160,
+      "hover_y_amplitude_px": 24,
+      "hover_period_s": 3.2,
+      "finale_only": true
+    }
+  },
+  "scoring": {
+    "standard_target_pts": 5,
+    "moving_target_pts": 10,
+    "gold_bonus_target_pts": 50,
+    "golden_ball_multiplier": 2,
+    "combo_window_s": 3.8,
+    "combo_thresholds": [
+      {
+        "streak": 2,
+        "multiplier": 1.5,
+        "badge_text": "x2"
+      },
+      {
+        "streak": 4,
+        "multiplier": 2,
+        "badge_text": "x3"
+      },
+      {
+        "streak": 7,
+        "multiplier": 2.5,
+        "badge_text": "x4!"
+      }
+    ],
+    "fit_points_formula": {
+      "base_completion_fp": 25,
+      "score_divisor": 5,
+      "per_kick_fp": 1,
+      "bonus_target_clear_fp": 20,
+      "formula_note": "fit_points = base_completion_fp + floor(score / score_divisor) + kicks_landed * per_kick_fp + (bonus_hit ? bonus_target_clear_fp : 0)"
+    }
+  },
+  "hud_layout_px": {
+    "back_pill": {
+      "asset": "hud_pill_back",
+      "x": 96,
+      "y": 56
+    },
+    "timer_pill": {
+      "asset": "hud_pill_timer",
+      "x": 312,
+      "y": 56
+    },
+    "score_pill": {
+      "asset": "hud_pill_score_kick",
+      "x": 1524,
+      "y": 56
+    },
+    "combo_pill": {
+      "asset": "hud_pill_combo_kick",
+      "x": 1252,
+      "y": 60
+    }
+  },
+  "audio": {
+    "bgm_lufs_target": -16,
+    "sfx_true_peak_max_dbtp": -1,
+    "preferred_web_format": "ogg",
+    "fallback_web_format": "m4a"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "kit": "Bouncy Hurdles - Monkey Moves audio pack (Kit 3)",
+  "universe": "Messy Monkeys",
+  "game": "Bouncy Hurdles",
+  "hub": "Monkey Moves",
+  "version": 1,
+  "generated_by": "build_audio.py",
+  "autoplay_note": "Unlock Web Audio on first user gesture (e.g., Monkey Moves 'Wave or press OK for sound'). Prefer .ogg for seamless BGM looping.",
+  "tracks": {
+    "bgm_bouncy_hurdles_loop": {
+      "type": "bgm",
+      "loop": true,
+      "duration_s": 30.0,
+      "preferred_web": "web/bgm_bouncy_hurdles_loop.ogg",
+      "fallback_web": "web/bgm_bouncy_hurdles_loop.m4a",
+      "master_wav": "src/bgm_bouncy_hurdles_loop.wav",
+      "description": "Energetic F-major track-day marimba & percussion loop (128 BPM, 16 bars, 30.0 s seamless)"
+    },
+    "sfx_jump_boing": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.42,
+      "preferred_web": "web/sfx_jump_boing.ogg",
+      "fallback_web": "web/sfx_jump_boing.m4a",
+      "master_wav": "src/sfx_jump_boing.wav",
+      "description": "Cheerful rubbery spring-boing on jump takeoff"
+    },
+    "sfx_hurdle_clear": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.58,
+      "preferred_web": "web/sfx_hurdle_clear.ogg",
+      "fallback_web": "web/sfx_hurdle_clear.m4a",
+      "master_wav": "src/sfx_hurdle_clear.wav",
+      "description": "Upbeat two-note marimba chime + sparkle on clean clear"
+    },
+    "sfx_gold_hurdle_clear": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.92,
+      "preferred_web": "web/sfx_gold_hurdle_clear.ogg",
+      "fallback_web": "web/sfx_gold_hurdle_clear.m4a",
+      "master_wav": "src/sfx_gold_hurdle_clear.wav",
+      "description": "Shimmering golden banana bonus arpeggio + bell"
+    },
+    "sfx_hurdle_knock": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.62,
+      "preferred_web": "web/sfx_hurdle_knock.ogg",
+      "fallback_web": "web/sfx_hurdle_knock.m4a",
+      "master_wav": "src/sfx_hurdle_knock.wav",
+      "description": "Playful hollow bamboo clatter + soft sand puff"
+    },
+    "sfx_jump_cue": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 0.32,
+      "preferred_web": "web/sfx_jump_cue.ogg",
+      "fallback_web": "web/sfx_jump_cue.m4a",
+      "master_wav": "src/sfx_jump_cue.wav",
+      "description": "Bright rising whistle-pip telegraphing jump timing"
+    },
+    "sfx_finish_fanfare": {
+      "type": "sfx",
+      "loop": false,
+      "duration_s": 2.25,
+      "preferred_web": "web/sfx_finish_fanfare.ogg",
+      "fallback_web": "web/sfx_finish_fanfare.m4a",
+      "master_wav": "src/sfx_finish_fanfare.wav",
+      "description": "Joyful track-day finish-tape fanfare with crowd claps"
+    }
+  }
+}
