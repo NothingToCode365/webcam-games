@@ -1,0 +1,821 @@
+{
+  "kit": "Winter tube-sledding webcam prototype - soundtrack and SFX kit",
+  "note_name": "The internal working title is a third-party trademark and is deliberately not used in this manifest or in file metadata.",
+  "version": 1,
+  "generated_by": "build_audio.py",
+  "sample_rate": 48000,
+  "formats": {
+    "master": "WAV 48 kHz 24-bit stereo (src/)",
+    "web_primary": "OGG Opus 48 kHz (web/*.ogg)",
+    "web_fallback": "M4A AAC-LC 48 kHz (web/*.m4a)"
+  },
+  "codec_notes": {
+    "ogg": "Opus decoded to exactly the master length with ffmpeg; safe to loop the whole buffer.",
+    "m4a": "AAC adds 1024 samples of encoder priming at the start and padding at the end. ffmpeg and Safari honour the edit list; some decoders may not. For loops on the m4a fallback, use loop_start_s/loop_end_s from this manifest, and if a platform is known to ignore edit lists, add 1024/48000 s to both."
+  },
+  "loudness": {
+    "bgm_target_lufs": -16.0,
+    "sfx_peak_dbfs": -1.5,
+    "measured": "see report.json"
+  },
+  "buses": {
+    "master": {
+      "default_volume": 1.0,
+      "mute": false
+    },
+    "music": {
+      "default_volume": 0.9
+    },
+    "sfx": {
+      "default_volume": 1.0
+    },
+    "ambience": {
+      "default_volume": 1.0,
+      "members": [
+        "sfx_snow_carve_loop",
+        "sfx_wind_loop"
+      ]
+    }
+  },
+  "speed_reference": {
+    "min_mph": 10,
+    "max_mph": 75,
+    "note": "Assumed speed range for the prototype (top speed is not fixed in the style guide). speed01 = clamp((mph - min_mph) / (max_mph - min_mph), 0, 1). Retune to the game's real speeds."
+  },
+  "ducking_rules": [
+    {
+      "trigger": "sfx_new_best",
+      "targets": [
+        "music"
+      ],
+      "duck_db": -6,
+      "attack_ms": 80,
+      "hold": "length of sfx_new_best",
+      "release_ms": 600
+    },
+    {
+      "trigger": "sfx_go_sting",
+      "targets": [
+        "bgm_title_loop"
+      ],
+      "duck_db": -6,
+      "attack_ms": 50,
+      "hold_ms": 900,
+      "release_ms": 400
+    },
+    {
+      "trigger": "sfx_bump_big",
+      "targets": [
+        "music"
+      ],
+      "duck_db": -3,
+      "attack_ms": 30,
+      "hold_ms": 300,
+      "release_ms": 350
+    },
+    {
+      "trigger": "pause",
+      "targets": [
+        "music"
+      ],
+      "duck_db": -6,
+      "lowpass_hz": 900,
+      "attack_ms": 200,
+      "release_ms": 300
+    },
+    {
+      "trigger": "sfx_game_over",
+      "targets": [
+        "music"
+      ],
+      "duck_db": -12,
+      "attack_ms": 400,
+      "hold": "until the next run starts",
+      "release_ms": 600
+    },
+    {
+      "trigger": "tracking_lost_slowmo",
+      "targets": [
+        "music",
+        "ambience"
+      ],
+      "duck_db": -3,
+      "lowpass_hz": 2000,
+      "attack_ms": 300,
+      "release_ms": 400
+    }
+  ],
+  "sounds": {
+    "bgm_title_loop": {
+      "id": "bgm_title_loop",
+      "type": "bgm",
+      "title": "Snow Day Lullaby",
+      "description": "Calm, cozy F-major music-box lullaby over warm pads, soft plucked arpeggios and a light heartbeat pulse, 88 BPM.",
+      "files": {
+        "master_wav": "src/bgm_title_loop.wav",
+        "ogg": "web/bgm_title_loop.ogg",
+        "m4a": "web/bgm_title_loop.m4a"
+      },
+      "event": "title screen (loop until the start hold completes)",
+      "loop": true,
+      "loop_start_s": 0.0,
+      "loop_end_s": 43.6364,
+      "loop_start_samples": 0,
+      "loop_end_samples": 2094545,
+      "bpm": 88,
+      "bars": 16,
+      "key": "F major",
+      "default_volume": 0.8,
+      "bus": "music",
+      "transitions": {
+        "on_go": "crossfade to bgm_gameplay_loop over 600 ms, starting on sfx_go_sting"
+      }
+    },
+    "bgm_gameplay_loop": {
+      "id": "bgm_gameplay_loop",
+      "type": "bgm",
+      "title": "Downhill Dash",
+      "description": "Upbeat, driving D-major chiptune-pop: bouncing octave bass, off-beat chord stabs, four-on-the-floor kit, bright pulse-lead hook, 132 BPM.",
+      "files": {
+        "master_wav": "src/bgm_gameplay_loop.wav",
+        "ogg": "web/bgm_gameplay_loop.ogg",
+        "m4a": "web/bgm_gameplay_loop.m4a"
+      },
+      "event": "gameplay (endless run)",
+      "loop": true,
+      "loop_start_s": 0.0,
+      "loop_end_s": 72.7273,
+      "loop_start_samples": 0,
+      "loop_end_samples": 3490909,
+      "bpm": 132,
+      "bars": 40,
+      "key": "D major",
+      "default_volume": 0.75,
+      "bus": "music",
+      "layers": [
+        "bgm_gameplay_intensity_stem"
+      ],
+      "on_pause": "keep playing, low-pass at 900 Hz and -6 dB while paused; restore over 300 ms on resume",
+      "on_tracking_lost_slowmo": "-3 dB and low-pass at 2 kHz while slowed; restore over 400 ms when tracking returns"
+    },
+    "bgm_gameplay_intensity_stem": {
+      "id": "bgm_gameplay_intensity_stem",
+      "type": "bgm_stem",
+      "title": "Downhill Dash - intensity layer",
+      "description": "Synced layer: 16th-note hats, wintry sleigh-bell shaker, tambourine and a glockenspiel doubling of the lead an octave up.",
+      "files": {
+        "master_wav": "src/bgm_gameplay_intensity_stem.wav",
+        "ogg": "web/bgm_gameplay_intensity_stem.ogg",
+        "m4a": "web/bgm_gameplay_intensity_stem.m4a"
+      },
+      "event": "gameplay, fades in with speed",
+      "loop": true,
+      "loop_start_s": 0.0,
+      "loop_end_s": 72.7273,
+      "loop_start_samples": 0,
+      "loop_end_samples": 3490909,
+      "bpm": 132,
+      "bars": 40,
+      "key": "D major",
+      "default_volume": 0.0,
+      "bus": "music",
+      "sync": "Start at the same AudioContext time as bgm_gameplay_loop (same start(), or pass the same start offset). Same length, so they stay locked.",
+      "speed_mapping": {
+        "param": "speed01",
+        "volume": "0 below 0.35, linear to 0.8 at 1.0",
+        "curve": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.35,
+            0.0
+          ],
+          [
+            1.0,
+            0.8
+          ]
+        ],
+        "smoothing_ms": 400
+      }
+    },
+    "sfx_snow_carve_loop": {
+      "id": "sfx_snow_carve_loop",
+      "type": "sfx_loop",
+      "files": {
+        "master_wav": "src/sfx_snow_carve_loop.wav",
+        "ogg": "web/sfx_snow_carve_loop.ogg",
+        "m4a": "web/sfx_snow_carve_loop.m4a"
+      },
+      "event": "gameplay: tube sliding on snow/ice (continuous)",
+      "loop": true,
+      "default_volume": 0.45,
+      "bus": "sfx",
+      "loop_start_s": 0.0,
+      "loop_end_s": 4.0,
+      "loop_start_samples": 0,
+      "loop_end_samples": 192000,
+      "speed_mapping": {
+        "param": "speed01",
+        "playback_rate": "0.85 + 0.45 * speed01 (pitch and speed of the slide rise together)",
+        "volume": "(0.20 + 0.40 * speed01) * (1 + 0.15 * abs(steer)) for the carve spray",
+        "curve_rate": [
+          [
+            0.0,
+            0.85
+          ],
+          [
+            1.0,
+            1.3
+          ]
+        ],
+        "curve_volume": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.6
+          ]
+        ],
+        "steer_volume_bonus": "0.15 * abs(steer)",
+        "smoothing_ms": 150
+      },
+      "on_pause": "fade to 0 over 200 ms",
+      "on_tracking_lost_slowmo": "playback_rate x0.6, volume x0.5"
+    },
+    "sfx_wind_loop": {
+      "id": "sfx_wind_loop",
+      "type": "sfx_loop",
+      "files": {
+        "master_wav": "src/sfx_wind_loop.wav",
+        "ogg": "web/sfx_wind_loop.ogg",
+        "m4a": "web/sfx_wind_loop.m4a"
+      },
+      "event": "gameplay: wind rush at high speed (continuous)",
+      "loop": true,
+      "default_volume": 0.3,
+      "bus": "sfx",
+      "loop_start_s": 0.0,
+      "loop_end_s": 6.0,
+      "loop_start_samples": 0,
+      "loop_end_samples": 288000,
+      "speed_mapping": {
+        "param": "speed01",
+        "volume": "0 below 0.5, linear to 0.35 at 1.0",
+        "curve_volume": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            1.0,
+            0.35
+          ]
+        ],
+        "playback_rate": "0.9 + 0.2 * speed01",
+        "smoothing_ms": 300
+      }
+    },
+    "sfx_steer_swish": {
+      "id": "sfx_steer_swish",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_steer_swish.wav",
+        "ogg": "web/sfx_steer_swish.ogg",
+        "m4a": "web/sfx_steer_swish.m4a"
+      },
+      "event": "steering: entering a lean / |steer| crosses 0.35",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.32,
+      "trigger": "when |steer| crosses 0.35 upward (lean frame swap); retrigger no more than every 250 ms",
+      "variation": "playback_rate random 0.94-1.06; pan = sign(steer) * 0.3"
+    },
+    "sfx_start_charge": {
+      "id": "sfx_start_charge",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_start_charge.wav",
+        "ogg": "web/sfx_start_charge.ogg",
+        "m4a": "web/sfx_start_charge.m4a"
+      },
+      "event": "title: arms-out hold charging (1000 ms bar)",
+      "loop": false,
+      "default_volume": 0.7,
+      "bus": "sfx",
+      "duration_s": 1.25,
+      "trigger": "arms-out hold begins on the title screen; stop with a 150 ms fade if the hold breaks",
+      "timing": "1.0 s rise matching the 1000 ms hold bar; sparkle at ~0.8 s"
+    },
+    "sfx_start_cancel": {
+      "id": "sfx_start_cancel",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_start_cancel.wav",
+        "ogg": "web/sfx_start_cancel.ogg",
+        "m4a": "web/sfx_start_cancel.m4a"
+      },
+      "event": "title: arms-out hold released early (bar drains 300 ms)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.3,
+      "trigger": "arms-out hold released before 1000 ms (bar drains over 300 ms)"
+    },
+    "sfx_go_sting": {
+      "id": "sfx_go_sting",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_go_sting.wav",
+        "ogg": "web/sfx_go_sting.ogg",
+        "m4a": "web/sfx_go_sting.m4a"
+      },
+      "event": "start: hold complete, white wipe into gameplay",
+      "loop": false,
+      "default_volume": 0.85,
+      "bus": "sfx",
+      "duration_s": 1.3,
+      "trigger": "hold bar full; white wipe (250 ms) into gameplay",
+      "ducks": [
+        "bgm_title_loop"
+      ]
+    },
+    "sfx_full_lock": {
+      "id": "sfx_full_lock",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_full_lock.wav",
+        "ogg": "web/sfx_full_lock.ogg",
+        "m4a": "web/sfx_full_lock.m4a"
+      },
+      "event": "steering: entering full lock (30-40 deg)",
+      "loop": false,
+      "default_volume": 0.4,
+      "bus": "sfx",
+      "duration_s": 0.6,
+      "trigger": "entering full lock (30-40 deg), once per entry"
+    },
+    "sfx_warn_tick": {
+      "id": "sfx_warn_tick",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_warn_tick.wav",
+        "ogg": "web/sfx_warn_tick.ogg",
+        "m4a": "web/sfx_warn_tick.m4a"
+      },
+      "event": "steering: over-tilt warning (> 40 deg), repeats at 2 Hz",
+      "loop": false,
+      "default_volume": 0.5,
+      "bus": "sfx",
+      "duration_s": 0.14,
+      "trigger": "while over-tilt (> 40 deg): repeat every 500 ms to match the 2 Hz gauge pulse; no penalty"
+    },
+    "sfx_tracking_lost": {
+      "id": "sfx_tracking_lost",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_tracking_lost.wav",
+        "ogg": "web/sfx_tracking_lost.ogg",
+        "m4a": "web/sfx_tracking_lost.m4a"
+      },
+      "event": "tracking lost: ARMS OUT WIDE prompt appears",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 1.2,
+      "trigger": "no wrists for > 300 ms and the ARMS OUT WIDE prompt appears"
+    },
+    "sfx_slowmo_in": {
+      "id": "sfx_slowmo_in",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_slowmo_in.wav",
+        "ogg": "web/sfx_slowmo_in.ogg",
+        "m4a": "web/sfx_slowmo_in.m4a"
+      },
+      "event": "tracking lost > 1.5 s: game slows to 30%",
+      "loop": false,
+      "default_volume": 0.65,
+      "bus": "sfx",
+      "duration_s": 1.0,
+      "trigger": "tracking lost for 1.5 s, when game time slows to 30%"
+    },
+    "sfx_tracking_found": {
+      "id": "sfx_tracking_found",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_tracking_found.wav",
+        "ogg": "web/sfx_tracking_found.ogg",
+        "m4a": "web/sfx_tracking_found.m4a"
+      },
+      "event": "tracking re-acquired",
+      "loop": false,
+      "default_volume": 0.65,
+      "bus": "sfx",
+      "duration_s": 0.9,
+      "trigger": "wrists re-acquired after tracking was lost"
+    },
+    "sfx_pause_in": {
+      "id": "sfx_pause_in",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_pause_in.wav",
+        "ogg": "web/sfx_pause_in.ogg",
+        "m4a": "web/sfx_pause_in.m4a"
+      },
+      "event": "pause: hands above head held 1.2 s",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 1.0,
+      "trigger": "hands-above-head hold reaches 1.2 s"
+    },
+    "sfx_pause_out": {
+      "id": "sfx_pause_out",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_pause_out.wav",
+        "ogg": "web/sfx_pause_out.ogg",
+        "m4a": "web/sfx_pause_out.m4a"
+      },
+      "event": "resume from pause",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 0.9,
+      "trigger": "resume from pause (hands-up hold again, or resume control)"
+    },
+    "sfx_new_best": {
+      "id": "sfx_new_best",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_new_best.wav",
+        "ogg": "web/sfx_new_best.ogg",
+        "m4a": "web/sfx_new_best.m4a"
+      },
+      "event": "new best: distance passes BEST",
+      "loop": false,
+      "default_volume": 0.9,
+      "bus": "sfx",
+      "duration_s": 3.3,
+      "trigger": "distance passes BEST (once per run)",
+      "ducks": [
+        "bgm_gameplay_loop",
+        "bgm_gameplay_intensity_stem"
+      ]
+    },
+    "sfx_bump": {
+      "id": "sfx_bump",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_bump.wav",
+        "ogg": "web/sfx_bump.ogg",
+        "m4a": "web/sfx_bump.m4a"
+      },
+      "event": "bonk: pine / lamp post / ice wall",
+      "loop": false,
+      "default_volume": 0.8,
+      "bus": "sfx",
+      "duration_s": 0.9959,
+      "trigger": "bonk on obs_pine, obs_lamp_post or obs_ice_wall",
+      "variation": "playback_rate random 0.95-1.05"
+    },
+    "sfx_bump_big": {
+      "id": "sfx_bump_big",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_bump_big.wav",
+        "ogg": "web/sfx_bump_big.ogg",
+        "m4a": "web/sfx_bump_big.m4a"
+      },
+      "event": "big bonk: snowplough",
+      "loop": false,
+      "default_volume": 0.9,
+      "bus": "sfx",
+      "duration_s": 0.996,
+      "trigger": "big bonk on obs_snowplow"
+    },
+    "sfx_near_miss": {
+      "id": "sfx_near_miss",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_near_miss.wav",
+        "ogg": "web/sfx_near_miss.ogg",
+        "m4a": "web/sfx_near_miss.m4a"
+      },
+      "event": "near-miss: passing an obstacle closely",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.45,
+      "trigger": "passing an obstacle within ~0.15 lane widths without hitting",
+      "variation": "pan toward the obstacle side"
+    },
+    "sfx_coin_1": {
+      "id": "sfx_coin_1",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_coin_1.wav",
+        "ogg": "web/sfx_coin_1.ogg",
+        "m4a": "web/sfx_coin_1.m4a"
+      },
+      "event": "pickup: coin (combo step 1)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.7,
+      "trigger": "pickup_coin, consecutive coin #1 in a line",
+      "combo": "advance one step per coin collected within 700 ms of the previous; reset to sfx_coin_1 after 700 ms"
+    },
+    "sfx_coin_2": {
+      "id": "sfx_coin_2",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_coin_2.wav",
+        "ogg": "web/sfx_coin_2.ogg",
+        "m4a": "web/sfx_coin_2.m4a"
+      },
+      "event": "pickup: coin (combo step 2)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.7,
+      "trigger": "pickup_coin, consecutive coin #2 in a line",
+      "combo": "advance one step per coin collected within 700 ms of the previous; reset to sfx_coin_1 after 700 ms"
+    },
+    "sfx_coin_3": {
+      "id": "sfx_coin_3",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_coin_3.wav",
+        "ogg": "web/sfx_coin_3.ogg",
+        "m4a": "web/sfx_coin_3.m4a"
+      },
+      "event": "pickup: coin (combo step 3)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.7,
+      "trigger": "pickup_coin, consecutive coin #3 in a line",
+      "combo": "advance one step per coin collected within 700 ms of the previous; reset to sfx_coin_1 after 700 ms"
+    },
+    "sfx_coin_4": {
+      "id": "sfx_coin_4",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_coin_4.wav",
+        "ogg": "web/sfx_coin_4.ogg",
+        "m4a": "web/sfx_coin_4.m4a"
+      },
+      "event": "pickup: coin (combo step 4+)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.7,
+      "trigger": "pickup_coin, consecutive coin #4 in a line (and later)",
+      "combo": "advance one step per coin collected within 700 ms of the previous; reset to sfx_coin_1 after 700 ms"
+    },
+    "sfx_gem": {
+      "id": "sfx_gem",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_gem.wav",
+        "ogg": "web/sfx_gem.ogg",
+        "m4a": "web/sfx_gem.m4a"
+      },
+      "event": "pickup: pink gem",
+      "loop": false,
+      "default_volume": 0.7,
+      "bus": "sfx",
+      "duration_s": 1.4,
+      "trigger": "pickup_gem collected"
+    },
+    "sfx_ramp_launch": {
+      "id": "sfx_ramp_launch",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_ramp_launch.wav",
+        "ogg": "web/sfx_ramp_launch.ogg",
+        "m4a": "web/sfx_ramp_launch.m4a"
+      },
+      "event": "ramp: launch into 700 ms air",
+      "loop": false,
+      "default_volume": 0.7,
+      "bus": "sfx",
+      "duration_s": 1.0,
+      "trigger": "ramp_jump launch"
+    },
+    "sfx_land": {
+      "id": "sfx_land",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_land.wav",
+        "ogg": "web/sfx_land.ogg",
+        "m4a": "web/sfx_land.m4a"
+      },
+      "event": "ramp: landing puff",
+      "loop": false,
+      "default_volume": 0.7,
+      "bus": "sfx",
+      "duration_s": 0.6,
+      "trigger": "landing after 700 ms ramp air, only if the landing boost is disabled; otherwise sfx_land_boost / sfx_land_boost_clean replaces it"
+    },
+    "sfx_ui_hover": {
+      "id": "sfx_ui_hover",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_ui_hover.wav",
+        "ogg": "web/sfx_ui_hover.ogg",
+        "m4a": "web/sfx_ui_hover.m4a"
+      },
+      "event": "UI: focus / hover",
+      "loop": false,
+      "default_volume": 0.35,
+      "bus": "sfx",
+      "duration_s": 0.08,
+      "trigger": "UI focus moves (only if a pointer/remote is used)"
+    },
+    "sfx_ui_confirm": {
+      "id": "sfx_ui_confirm",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_ui_confirm.wav",
+        "ogg": "web/sfx_ui_confirm.ogg",
+        "m4a": "web/sfx_ui_confirm.m4a"
+      },
+      "event": "UI: confirm / button",
+      "loop": false,
+      "default_volume": 0.6,
+      "bus": "sfx",
+      "duration_s": 0.6,
+      "trigger": "UI confirm"
+    },
+    "sfx_ui_back": {
+      "id": "sfx_ui_back",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_ui_back.wav",
+        "ogg": "web/sfx_ui_back.ogg",
+        "m4a": "web/sfx_ui_back.m4a"
+      },
+      "event": "UI: back / cancel",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 0.6,
+      "trigger": "UI back / cancel"
+    },
+    "sfx_life_lost": {
+      "id": "sfx_life_lost",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_life_lost.wav",
+        "ogg": "web/sfx_life_lost.ogg",
+        "m4a": "web/sfx_life_lost.m4a"
+      },
+      "event": "lives: a big crash costs one heart",
+      "loop": false,
+      "default_volume": 0.8,
+      "bus": "sfx",
+      "duration_s": 1.3,
+      "trigger": "a crash that costs a heart (big crash = obs_snowplow by default), played with or just after sfx_bump_big",
+      "layering": "play sfx_bump_big at 0 ms and sfx_life_lost at +120 ms"
+    },
+    "sfx_last_life": {
+      "id": "sfx_last_life",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_last_life.wav",
+        "ogg": "web/sfx_last_life.ogg",
+        "m4a": "web/sfx_last_life.m4a"
+      },
+      "event": "lives: down to the last heart",
+      "loop": false,
+      "default_volume": 0.65,
+      "bus": "sfx",
+      "duration_s": 1.9,
+      "trigger": "lives drop to 1 (once per drop)",
+      "note": "gentle; the remaining heart pulses visually at the same time"
+    },
+    "sfx_heart_pickup": {
+      "id": "sfx_heart_pickup",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_heart_pickup.wav",
+        "ogg": "web/sfx_heart_pickup.ogg",
+        "m4a": "web/sfx_heart_pickup.m4a"
+      },
+      "event": "pickup: heart (gives back one life, capped at 3)",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 1.5,
+      "trigger": "pickup_heart collected while lives < 3"
+    },
+    "sfx_game_over": {
+      "id": "sfx_game_over",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_game_over.wav",
+        "ogg": "web/sfx_game_over.ogg",
+        "m4a": "web/sfx_game_over.m4a"
+      },
+      "event": "lives: last heart lost, 'Run over' results card appears",
+      "loop": false,
+      "default_volume": 0.85,
+      "bus": "sfx",
+      "duration_s": 3.3867,
+      "trigger": "lives reach 0; results card appears",
+      "music": "fade bgm_gameplay_loop and the intensity stem to -12 dB over 400 ms; keep them low under the card; crossfade to bgm_title_loop when the next run starts"
+    },
+    "sfx_play_again": {
+      "id": "sfx_play_again",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_play_again.wav",
+        "ogg": "web/sfx_play_again.ogg",
+        "m4a": "web/sfx_play_again.m4a"
+      },
+      "event": "results card: arms-out hold completes, new run starts",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 1.3,
+      "trigger": "results card: arms-out hold (1000 ms) completes",
+      "note": "then sfx_go_sting as usual, or use this instead of it on replays"
+    },
+    "sfx_land_boost": {
+      "id": "sfx_land_boost",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_land_boost.wav",
+        "ogg": "web/sfx_land_boost.ogg",
+        "m4a": "web/sfx_land_boost.m4a"
+      },
+      "event": "ramp: landing with boost (replaces sfx_land)",
+      "loop": false,
+      "default_volume": 0.75,
+      "bus": "sfx",
+      "duration_s": 1.6,
+      "trigger": "ramp landing that grants the landing boost",
+      "replaces": "sfx_land"
+    },
+    "sfx_land_boost_clean": {
+      "id": "sfx_land_boost_clean",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_land_boost_clean.wav",
+        "ogg": "web/sfx_land_boost_clean.ogg",
+        "m4a": "web/sfx_land_boost_clean.m4a"
+      },
+      "event": "ramp: clean landing (arms level at touchdown), replaces sfx_land",
+      "loop": false,
+      "default_volume": 0.8,
+      "bus": "sfx",
+      "duration_s": 1.6,
+      "trigger": "ramp landing with |theta| < DEAD_ZONE_DEG (arms level) at touchdown",
+      "replaces": "sfx_land"
+    },
+    "sfx_speed_pad": {
+      "id": "sfx_speed_pad",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_speed_pad.wav",
+        "ogg": "web/sfx_speed_pad.ogg",
+        "m4a": "web/sfx_speed_pad.m4a"
+      },
+      "event": "speed pad: rider rides over a pad",
+      "loop": false,
+      "default_volume": 0.7,
+      "bus": "sfx",
+      "duration_s": 1.0,
+      "trigger": "rider rides over decal_speed_pad",
+      "variation": "playback_rate +0.03 per stacked pad boost (max +0.09)"
+    },
+    "sfx_accel_whoosh": {
+      "id": "sfx_accel_whoosh",
+      "type": "sfx",
+      "files": {
+        "master_wav": "src/sfx_accel_whoosh.wav",
+        "ogg": "web/sfx_accel_whoosh.ogg",
+        "m4a": "web/sfx_accel_whoosh.m4a"
+      },
+      "event": "acceleration: slipstream flare (speed rising fast, ramp landing boost, speed pad, rocket boost)",
+      "loop": false,
+      "default_volume": 0.55,
+      "bus": "sfx",
+      "duration_s": 1.0,
+      "trigger": "with the slipstream flare: when slipstream intensity rises above 0.35 (acceleration), and on ramp landing boost, speed pad and rocket boost",
+      "variation": "volume = 0.35 + 0.65 * slipstream_intensity; playback_rate 0.95-1.05; retrigger no more than every 600 ms",
+      "layering": "layers under sfx_land_boost / sfx_speed_pad at -3 dB"
+    }
+  }
+}
