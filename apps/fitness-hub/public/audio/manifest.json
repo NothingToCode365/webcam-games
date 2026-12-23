@@ -1,0 +1,131 @@
+{
+  "kit": "Monkey Moves Fitness Hub - shared hub and AR audio kit",
+  "universe": "Messy Monkeys",
+  "version": 1,
+  "generated_by": "build_audio.py",
+  "sample_rate": 48000,
+  "formats": {
+    "master": "WAV 48 kHz 24-bit stereo (src/)",
+    "web_primary": "OGG Opus 48 kHz (web/*.ogg)",
+    "web_fallback": "M4A AAC-LC 48 kHz (web/*.m4a)"
+  },
+  "codec_notes": {
+    "ogg": "Opus preferred for seamless loops.",
+    "m4a": "AAC-LC fallback; Safari/WebAudio honours edit lists."
+  },
+  "loudness": {
+    "bgm_target_lufs": -16.0,
+    "sfx_max_true_peak_dbtp": -1.0,
+    "measured": "see report.json"
+  },
+  "sounds": {
+    "bgm_hub_loop": {
+      "kind": "bgm",
+      "loop": true,
+      "duration_s": 51.4286,
+      "default_volume": 0.78,
+      "event": "hub / lobby: warm bouncy jungle-marimba loop",
+      "files": {
+        "wav": "src/bgm_hub_loop.wav",
+        "ogg": "web/bgm_hub_loop.ogg",
+        "m4a": "web/bgm_hub_loop.m4a"
+      }
+    },
+    "sfx_hub_select": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.26,
+      "default_volume": 0.72,
+      "event": "hub card / menu item selected",
+      "files": {
+        "wav": "src/sfx_hub_select.wav",
+        "ogg": "web/sfx_hub_select.ogg",
+        "m4a": "web/sfx_hub_select.m4a"
+      }
+    },
+    "sfx_hub_back": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.26,
+      "default_volume": 0.68,
+      "event": "back / menu button",
+      "files": {
+        "wav": "src/sfx_hub_back.wav",
+        "ogg": "web/sfx_hub_back.ogg",
+        "m4a": "web/sfx_hub_back.m4a"
+      }
+    },
+    "sfx_calib_lock": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.7,
+      "default_volume": 0.8,
+      "event": "player locked into standing calibration zone",
+      "files": {
+        "wav": "src/sfx_calib_lock.wav",
+        "ogg": "web/sfx_calib_lock.ogg",
+        "m4a": "web/sfx_calib_lock.m4a"
+      }
+    },
+    "sfx_countdown_321": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 2.9,
+      "default_volume": 0.85,
+      "event": "pre-challenge 3-2-1 countdown (beats at 0, 1, 2 s)",
+      "files": {
+        "wav": "src/sfx_countdown_321.wav",
+        "ogg": "web/sfx_countdown_321.ogg",
+        "m4a": "web/sfx_countdown_321.m4a"
+      }
+    },
+    "sfx_countdown_go": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 1.1,
+      "default_volume": 0.9,
+      "event": "countdown GO!",
+      "files": {
+        "wav": "src/sfx_countdown_go.wav",
+        "ogg": "web/sfx_countdown_go.ogg",
+        "m4a": "web/sfx_countdown_go.m4a"
+      }
+    },
+    "sfx_fit_points_tick": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.12,
+      "default_volume": 0.6,
+      "event": "Fit Points count-up tick (results card)",
+      "files": {
+        "wav": "src/sfx_fit_points_tick.wav",
+        "ogg": "web/sfx_fit_points_tick.ogg",
+        "m4a": "web/sfx_fit_points_tick.m4a"
+      }
+    },
+    "sfx_rank_up": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 2.4,
+      "default_volume": 0.92,
+      "event": "Rank Ladder promotion fanfare",
+      "files": {
+        "wav": "src/sfx_rank_up.wav",
+        "ogg": "web/sfx_rank_up.ogg",
+        "m4a": "web/sfx_rank_up.m4a"
+      }
+    },
+    "sfx_challenge_complete": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 1.9,
+      "default_volume": 0.88,
+      "event": "challenge complete jingle",
+      "files": {
+        "wav": "src/sfx_challenge_complete.wav",
+        "ogg": "web/sfx_challenge_complete.ogg",
+        "m4a": "web/sfx_challenge_complete.m4a"
+      }
+    }
+  }
+}

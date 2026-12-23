@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "title": "Bouncy Hurdles - Monkey Moves hurdle race gameplay tunables",
+  "universe": "Messy Monkeys",
+  "game": "Bouncy Hurdles",
+  "hub": "Monkey Moves",
+  "inherits_from": "../hub/ui-tunables.json",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "coords": "pixels on the 1920x1080 stage unless marked normalized (0..1, origin top-left)",
+  "safe_zones": {
+    "tv_overscan_percent": 5,
+    "action_safe_px": {
+      "x": 96,
+      "y": 54,
+      "w": 1728,
+      "h": 972
+    },
+    "title_safe_px": {
+      "x": 192,
+      "y": 108,
+      "w": 1536,
+      "h": 864
+    },
+    "note": "All HUD pills, lane headers, and callout banners stay inside action safe. Full-stage AR track overlays may extend toward stage edges."
+  },
+  "scrims": {
+    "espresso_scrim": "rgba(24, 18, 14, 0.72)",
+    "cream_pill": "rgba(255, 250, 240, 0.92)",
+    "outline": "#2D1B10",
+    "drop_shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 5,
+      "color": "rgba(24, 18, 14, 0.45)"
+    }
+  },
+  "player_colors": {
+    "P1": "#FF6F61",
+    "P2": "#4FB3F6",
+    "P3": "#FFC93C",
+    "P4": "#5FD6A6"
+  },
+  "track": {
+    "projection": "linear in screen y: depth d = (y - vp_y) / (near_y - vp_y); x(y) = vp_x + (x_near - vp_x) * d",
+    "vanishing_point_px": [
+      960,
+      560
+    ],
+    "vanishing_point_normalized": [
+      0.5,
+      0.5185
+    ],
+    "far_edge_y_px": 640,
+    "near_edge_y_px": 1080,
+    "spawn_baseline_y_px": 640,
+    "despawn_baseline_y_px": 1075,
+    "fade_in_y_px": [
+      640,
+      685
+    ],
+    "mode_1p": {
+      "asset": "ar_track_1p",
+      "lane_edges_at_near_px": [
+        500,
+        1420
+      ],
+      "lane_edges_at_jump_line_px": [
+        615,
+        1305
+      ],
+      "lane_edges_at_far_px": [
+        889.2,
+        1030.8
+      ],
+      "lane_center_at_jump_line_px": 960,
+      "lane_width_at_jump_line_px": 690,
+      "polygon_px": [
+        [
+          889.2,
+          640
+        ],
+        [
+          1030.8,
+          640
+        ],
+        [
+          1420,
+          1080
+        ],
+        [
+          500,
+          1080
+        ]
+      ]
+    },
+    "mode_2p": {
+      "asset": "ar_track_2p",
+      "p1_lane_edges_at_near_px": [
+        140,
+        920
+      ],
+      "median_edges_at_near_px": [
+        920,
+        1000
+      ],
+      "p2_lane_edges_at_near_px": [
+        1000,
+        1780
+      ],
+      "p1_lane_edges_at_jump_line_px": [
+        345,
+        930
+      ],
+      "p2_lane_edges_at_jump_line_px": [
+        990,
+        1575
+      ],
+      "lane_centers_at_jump_line_px": {
+        "P1": 637.5,
+        "P2": 1282.5
+      },
+      "lane_width_at_jump_line_px": 585,
+      "p1_polygon_px": [
+        [
+          833.8,
+          640
+        ],
+        [
+          953.8,
+          640
+        ],
+        [
+          920,
+          1080
+        ],
+        [
+          140,
+          1080
+        ]
+      ],
+      "p2_polygon_px": [
+        [
+          966.2,
+          640
+        ],
+        [
+          1086.2,
+          640
+        ],
+        [
+          1780,
+          1080
+        ],
+        [
+          1000,
+          1080
+        ]
+      ]
+    },
+    "hurdle_scale_formula": "scale = depth(baseline_y) * art_scale; art_scale = 0.88 in 1P (fits 690 px lane at jump line), 0.78 in 2P (fits 585 px lane with breathing room)",
+    "hurdle_anchor": "bottom-center of sprite on (lane_center_x(baseline_y), baseline_y)"
+  },
+  "jump_line": {
+    "y_px": 950,
+    "y_normalized": 0.8796,
+    "glow_asset": "ar_jump_line_glow",
+    "strip_y_px": [
+      928,
+      972
+    ],
+    "telegraph_cue_window_y_px": [
+      785,
+      928
+    ],
+    "judge_window_y_px": {
+      "early_forgive_y": 895,
+      "ideal_y": 950,
+      "late_forgive_y": 992,
+      "note": "Generous 97 px vertical judge window (~340 ms at family speed, ~440 ms at toddler speed) so toddlers succeed often."
+    }
+  },
+  "jump_detection": {
+    "reference": "Standing hip_y and ankle_y captured during Monkey Moves Standing Calibration (normalized to player standing height H_stand)",
+    "mini_hop_tolerance_note": "Toddlers often do tiny knee-bounce hops or tiptoe springs; accept either hip lift OR dual-ankle lift OR upward hip velocity impulse.",
+    "tiers": {
+      "toddler_low": {
+        "label": "Toddler Low",
+        "min_hip_lift_ratio": 0.038,
+        "min_ankle_lift_ratio": 0.025,
+        "min_upward_velocity_h_per_s": 0.28,
+        "hold_airtime_ms": 80,
+        "hurdle_visual_scale_y": 0.82
+      },
+      "family_standard": {
+        "label": "Family Standard",
+        "min_hip_lift_ratio": 0.065,
+        "min_ankle_lift_ratio": 0.045,
+        "min_upward_velocity_h_per_s": 0.42,
+        "hold_airtime_ms": 110,
+        "hurdle_visual_scale_y": 1
+      },
+      "gold_bonus": {
+        "label": "Gold Bonus Hurdle",
+        "min_hip_lift_ratio": 0.082,
+        "min_ankle_lift_ratio": 0.055,
+        "min_upward_velocity_h_per_s": 0.5,
+        "hold_airtime_ms": 120,
+        "toddler_override_hip_lift_ratio": 0.05,
+        "hurdle_visual_scale_y": 1.12,
+        "note": "Still clears if a toddler hits the toddler_override threshold, awarding the full golden bonus."
+      }
+    },
+    "jump_cooldown_ms": 320
+  },
+  "race_pacing": {
+    "total_hurdles_per_race": 10,
+    "bonus_gold_hurdle_indices": [
+      5,
+      9
+    ],
+    "finish_tape_after_hurdle": 10,
+    "finish_tape_delay_s": 1.8,
+    "approach_travel_time_s": {
+      "toddler_low": 2.35,
+      "family_standard": 1.85,
+      "note": "Time for a hurdle to travel from y=640 (far edge) to y=950 (Jump Line), eased gently with perspective depth."
+    },
+    "spacing_between_hurdles_s": {
+      "toddler_low": 3.1,
+      "family_standard": 2.45,
+      "min_recovery_after_knock_s": 0.65
+    },
+    "target_race_duration_s": {
+      "toddler_low": 36,
+      "family_standard": 28
+    },
+    "knock_over_penalty": {
+      "speed_multiplier": 0.72,
+      "slowdown_duration_ms": 850,
+      "score_deduction": 0,
+      "resets_clean_streak": true,
+      "grace_invuln_ms": 900,
+      "note": "Playful tumble slows the player's track pace briefly and resets streak, never subtracts points or ends the race."
+    }
+  },
+  "fit_points": {
+    "effort_base": 60,
+    "per_standard_hurdle_clear": 10,
+    "per_gold_bonus_clear": 25,
+    "clean_race_bonus": 30,
+    "two_player_team_bonus": 20,
+    "max_single_race_example_2p": 240,
+    "formula": "Fit Points = effort_base (60) + (standard_clears * 10) + (gold_clears * 25) + (clean_race ? 30 : 0) + (is_2p ? 20 : 0)"
+  },
+  "hud_layout": {
+    "mode_1p": {
+      "back_pill": {
+        "asset": "hud_pill_back",
+        "x": 96,
+        "y": 54
+      },
+      "timer_pill": {
+        "asset": "hud_pill_timer",
+        "center_x": 960,
+        "y": 54
+      },
+      "hurdles_pill": {
+        "asset": "hud_pill_hurdles",
+        "right_x": 1824,
+        "y": 54
+      }
+    },
+    "mode_2p": {
+      "back_pill": {
+        "asset": "hud_pill_back",
+        "x": 96,
+        "y": 54
+      },
+      "p1_lane_pill": {
+        "asset": "hud_lane_p1",
+        "center_x": 560,
+        "y": 50
+      },
+      "timer_pill": {
+        "asset": "hud_pill_timer",
+        "center_x": 960,
+        "y": 54
+      },
+      "p2_lane_pill": {
+        "asset": "hud_lane_p2",
+        "center_x": 1360,
+        "y": 50
+      }
+    }
+  },
+  "audio_cues": {
+    "bgm": "bgm_bouncy_hurdles_loop",
+    "jump_cue": "sfx_jump_cue",
+    "jump_takeoff": "sfx_jump_boing",
+    "clear_standard": "sfx_hurdle_clear",
+    "clear_gold": "sfx_gold_hurdle_clear",
+    "knock_over": "sfx_hurdle_knock",
+    "finish_tape": "sfx_finish_fanfare"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "kit": "Fruit Splash - soundtrack and SFX kit",
+  "universe": "Messy Monkeys",
+  "version": 1,
+  "generated_by": "build_audio.py",
+  "sample_rate": 48000,
+  "formats": {
+    "master": "WAV 48 kHz 24-bit stereo (src/)",
+    "web_primary": "OGG Opus 48 kHz (web/*.ogg)",
+    "web_fallback": "M4A AAC-LC 48 kHz (web/*.m4a)"
+  },
+  "codec_notes": {
+    "ogg": "Opus preferred for seamless loops.",
+    "m4a": "AAC-LC fallback; Safari/WebAudio honours edit lists."
+  },
+  "loudness": {
+    "bgm_target_lufs": -16.0,
+    "sfx_max_true_peak_dbtp": -1.0,
+    "measured": "see report.json"
+  },
+  "sounds": {
+    "bgm_title_loop": {
+      "kind": "bgm",
+      "loop": true,
+      "duration_s": 40.0,
+      "default_volume": 0.78,
+      "event": "title: warm sunny orchard marimba lullaby",
+      "files": {
+        "wav": "src/bgm_title_loop.wav",
+        "ogg": "web/bgm_title_loop.ogg",
+        "m4a": "web/bgm_title_loop.m4a"
+      }
+    },
+    "bgm_gameplay_loop": {
+      "kind": "bgm",
+      "loop": true,
+      "duration_s": 45.0,
+      "default_volume": 0.78,
+      "event": "gameplay: bouncy upbeat orchard groove",
+      "files": {
+        "wav": "src/bgm_gameplay_loop.wav",
+        "ogg": "web/bgm_gameplay_loop.ogg",
+        "m4a": "web/bgm_gameplay_loop.m4a"
+      }
+    },
+    "sfx_swoosh_a": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.24,
+      "default_volume": 0.65,
+      "event": "hand trail swoosh variant A",
+      "files": {
+        "wav": "src/sfx_swoosh_a.wav",
+        "ogg": "web/sfx_swoosh_a.ogg",
+        "m4a": "web/sfx_swoosh_a.m4a"
+      }
+    },
+    "sfx_swoosh_b": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.24,
+      "default_volume": 0.65,
+      "event": "hand trail swoosh variant B",
+      "files": {
+        "wav": "src/sfx_swoosh_b.wav",
+        "ogg": "web/sfx_swoosh_b.ogg",
+        "m4a": "web/sfx_swoosh_b.m4a"
+      }
+    },
+    "sfx_slice_juicy": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.34,
+      "default_volume": 0.85,
+      "event": "slice juicy fruit (watermelon, strawberry, orange)",
+      "files": {
+        "wav": "src/sfx_slice_juicy.wav",
+        "ogg": "web/sfx_slice_juicy.ogg",
+        "m4a": "web/sfx_slice_juicy.m4a"
+      }
+    },
+    "sfx_slice_crunch": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.28,
+      "default_volume": 0.82,
+      "event": "slice crisp fruit (pineapple, banana)",
+      "files": {
+        "wav": "src/sfx_slice_crunch.wav",
+        "ogg": "web/sfx_slice_crunch.ogg",
+        "m4a": "web/sfx_slice_crunch.m4a"
+      }
+    },
+    "sfx_combo_chime": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.75,
+      "default_volume": 0.9,
+      "event": "arcade combo starburst (3+ fruits)",
+      "files": {
+        "wav": "src/sfx_combo_chime.wav",
+        "ogg": "web/sfx_combo_chime.ogg",
+        "m4a": "web/sfx_combo_chime.m4a"
+      }
+    },
+    "sfx_starfruit_frenzy": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 1.45,
+      "default_volume": 0.92,
+      "event": "rainbow starfruit fruit-shower trigger",
+      "files": {
+        "wav": "src/sfx_starfruit_frenzy.wav",
+        "ogg": "web/sfx_starfruit_frenzy.ogg",
+        "m4a": "web/sfx_starfruit_frenzy.m4a"
+      }
+    },
+    "sfx_hazard_boing": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.68,
+      "default_volume": 0.88,
+      "event": "stinky boot silly boing (-5 pts)",
+      "files": {
+        "wav": "src/sfx_hazard_boing.wav",
+        "ogg": "web/sfx_hazard_boing.ogg",
+        "m4a": "web/sfx_hazard_boing.m4a"
+      }
+    },
+    "sfx_timer_tick": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.14,
+      "default_volume": 0.65,
+      "event": "arcade last-10s countdown tick",
+      "files": {
+        "wav": "src/sfx_timer_tick.wav",
+        "ogg": "web/sfx_timer_tick.ogg",
+        "m4a": "web/sfx_timer_tick.m4a"
+      }
+    },
+    "sfx_round_over": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 1.65,
+      "default_volume": 0.88,
+      "event": "arcade 60s round over chime",
+      "files": {
+        "wav": "src/sfx_round_over.wav",
+        "ogg": "web/sfx_round_over.ogg",
+        "m4a": "web/sfx_round_over.m4a"
+      }
+    },
+    "sfx_new_best": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 2.2,
+      "default_volume": 0.92,
+      "event": "arcade new best fanfare",
+      "files": {
+        "wav": "src/sfx_new_best.wav",
+        "ogg": "web/sfx_new_best.ogg",
+        "m4a": "web/sfx_new_best.m4a"
+      }
+    },
+    "sfx_ui_tap": {
+      "kind": "sfx",
+      "loop": false,
+      "duration_s": 0.16,
+      "default_volume": 0.7,
+      "event": "menu / button selection pop",
+      "files": {
+        "wav": "src/sfx_ui_tap.wav",
+        "ogg": "web/sfx_ui_tap.ogg",
+        "m4a": "web/sfx_ui_tap.m4a"
+      }
+    }
+  }
+}

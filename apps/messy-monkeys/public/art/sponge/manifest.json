@@ -1,0 +1,247 @@
+{
+  "version": 3,
+  "issue": "MESSY-4 redesign (Sponge Buddy; no held sponge)",
+  "units": "px",
+  "coords": "each part's own image space; origin top-left, +x right, +y down",
+  "rotation": "radians, 0 = rest orientation, positive = clockwise on screen (PixiJS sprite.rotation)",
+  "ink_width": 12,
+  "palette": {
+    "ink": "#3B2314",
+    "banana": "#FFC93C",
+    "sponge_gold": "#E8A92A",
+    "sponge_pore": "#E8A92A",
+    "scrub_blue": "#2F7FD1",
+    "scrub_blue_light": "#6FB0F0",
+    "cream": "#FFF4DC",
+    "white": "#FFFFFF",
+    "teal": "#1FA39A",
+    "teal_dark": "#167F78",
+    "cheek": "#F58B7E",
+    "apple": "#E8453C",
+    "jungle": "#4CAF50",
+    "glass": "#7ECBEF"
+  },
+  "mirroring": "parts are drawn for the screen-right limb; for the screen-left limb set scale.x = -1 (pivot x becomes width - x). The same sp_mitt is used on both wrists.",
+  "layer_order_back_to_front": [
+    "sp_torso",
+    "sp_head_base",
+    "sp_face_happy | sp_face_celebrate",
+    "sp_upper_arm (left)",
+    "sp_forearm (left)",
+    "sp_upper_arm (right)",
+    "sp_forearm (right)",
+    "sp_mitt (left)",
+    "sp_mitt (right)"
+  ],
+  "layer_order_note": "Arms draw in front of torso and head; within an arm upper -> forearm (forearm cap covers the elbow). Both mitts draw last so the wipers are always on top; the mitt cuff covers the wrist joint.",
+  "render": {
+    "body_alpha": 0.65,
+    "face_alpha": 1.0,
+    "mitt_alpha_default": 0.65,
+    "note": "Default: everything except the face at body_alpha (apply alpha per group, e.g. a container with a filter/cacheAsTexture, so overlapping parts don't double-darken). Mitts may optionally render at sp_mitt.suggested_alpha for extra punch."
+  },
+  "joints": {
+    "neck": {
+      "parent": "sp_torso.neck",
+      "child": "sp_head_base.neck"
+    },
+    "face": {
+      "parent": "sp_head_base.face_anchor",
+      "child": "sp_face_*.face_anchor"
+    },
+    "shoulder": {
+      "parent": "sp_torso.shoulder_left|shoulder_right",
+      "child": "sp_upper_arm.shoulder"
+    },
+    "elbow": {
+      "parent": "sp_upper_arm.elbow",
+      "child": "sp_forearm.elbow"
+    },
+    "wrist": {
+      "parent": "sp_forearm.wrist",
+      "child": "sp_mitt.wrist"
+    }
+  },
+  "parts": {
+    "sp_head_base": {
+      "file": "sp_head_base.png",
+      "width": 240,
+      "height": 228,
+      "rest": "upright",
+      "points": {
+        "neck": {
+          "x": 120,
+          "y": 204,
+          "anchor": [
+            0.5,
+            0.8947
+          ]
+        },
+        "face_anchor": {
+          "x": 120,
+          "y": 142,
+          "anchor": [
+            0.5,
+            0.6228
+          ]
+        }
+      }
+    },
+    "sp_face_happy": {
+      "file": "sp_face_happy.png",
+      "width": 150,
+      "height": 100,
+      "rest": "upright",
+      "points": {
+        "face_anchor": {
+          "x": 75,
+          "y": 50,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "sp_face_celebrate": {
+      "file": "sp_face_celebrate.png",
+      "width": 150,
+      "height": 100,
+      "rest": "upright",
+      "points": {
+        "face_anchor": {
+          "x": 75,
+          "y": 50,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "sp_torso": {
+      "file": "sp_torso.png",
+      "width": 230,
+      "height": 260,
+      "rest": "upright",
+      "points": {
+        "neck": {
+          "x": 115,
+          "y": 30,
+          "anchor": [
+            0.5,
+            0.1154
+          ]
+        },
+        "shoulder_left": {
+          "x": 46,
+          "y": 66,
+          "anchor": [
+            0.2,
+            0.2538
+          ]
+        },
+        "shoulder_right": {
+          "x": 184,
+          "y": 66,
+          "anchor": [
+            0.8,
+            0.2538
+          ]
+        },
+        "hip_left": {
+          "x": 62,
+          "y": 244,
+          "anchor": [
+            0.2696,
+            0.9385
+          ]
+        },
+        "hip_right": {
+          "x": 168,
+          "y": 244,
+          "anchor": [
+            0.7304,
+            0.9385
+          ]
+        }
+      }
+    },
+    "sp_upper_arm": {
+      "file": "sp_upper_arm.png",
+      "width": 70,
+      "height": 136,
+      "rest": "pointing down (shoulder above elbow)",
+      "points": {
+        "shoulder": {
+          "x": 35,
+          "y": 35,
+          "anchor": [
+            0.5,
+            0.2574
+          ]
+        },
+        "elbow": {
+          "x": 35,
+          "y": 101,
+          "anchor": [
+            0.5,
+            0.7426
+          ]
+        }
+      }
+    },
+    "sp_forearm": {
+      "file": "sp_forearm.png",
+      "width": 62,
+      "height": 126,
+      "rest": "pointing down (elbow above wrist)",
+      "points": {
+        "elbow": {
+          "x": 31,
+          "y": 31,
+          "anchor": [
+            0.5,
+            0.246
+          ]
+        },
+        "wrist": {
+          "x": 31,
+          "y": 95,
+          "anchor": [
+            0.5,
+            0.754
+          ]
+        }
+      }
+    },
+    "sp_mitt": {
+      "file": "sp_mitt.png",
+      "width": 180,
+      "height": 198,
+      "rest": "fingers down, thumb toward +x, blue scrub pad on the fingertip/palm half",
+      "points": {
+        "wrist": {
+          "x": 78,
+          "y": 30,
+          "anchor": [
+            0.4333,
+            0.1515
+          ]
+        },
+        "wipe_center": {
+          "x": 78,
+          "y": 116,
+          "anchor": [
+            0.4333,
+            0.5859
+          ]
+        }
+      },
+      "wipe_radius": 70,
+      "wipe_note": "MESSY-12 hit area: circle of wipe_radius px around wipe_center (mitt image px; rotate/mirror with the sprite, scale with the doll). Covers the whole mitt body.",
+      "suggested_alpha": 0.9,
+      "opaque": true
+    }
+  }
+}

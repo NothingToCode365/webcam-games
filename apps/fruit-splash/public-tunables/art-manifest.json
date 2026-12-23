@@ -1,0 +1,637 @@
+{
+  "version": 1,
+  "title": "Fruit Splash",
+  "universe": "Messy Monkeys",
+  "units": "px",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "coords": "each asset's own image space; origin top-left, +x right, +y down; anchor = point / size",
+  "ink_width": "4-6 px warm espresso (#3B2314)",
+  "palette": {
+    "ink": "#3B2314",
+    "sky_top": "#5BC2FF",
+    "sky_mid": "#AEE6FF",
+    "sky_horizon": "#FFF4CC",
+    "sun_core": "#FFE45E",
+    "sun_halo": "#FFF5B8",
+    "cloud": "#FFFFFF",
+    "cloud_shade": "#E3F4FF",
+    "hill_far": "#9CE06A",
+    "hill_far_hi": "#B6EC86",
+    "hill_mid": "#6BC54E",
+    "hill_mid_shade": "#53A93A",
+    "grass_fg": "#4CA638",
+    "canopy_dark": "#2F8A3B",
+    "canopy_mid": "#49B045",
+    "canopy_light": "#7BD65A",
+    "trunk": "#8B5733",
+    "trunk_dark": "#6E4223",
+    "fence_wood": "#D99552",
+    "fence_shade": "#B67134",
+    "fence_hi": "#F2BC7E",
+    "wm_rind": "#2EAE4E",
+    "wm_stripe": "#1D7A36",
+    "wm_pith": "#EAF9D9",
+    "wm_flesh": "#FF4A5A",
+    "wm_hi": "#FF8C97",
+    "ban_body": "#FFD93B",
+    "ban_shade": "#F0B116",
+    "ban_hi": "#FFF4AD",
+    "ban_tip": "#6E4523",
+    "sb_body": "#FF3B5C",
+    "sb_shade": "#D41E40",
+    "sb_hi": "#FF91A4",
+    "sb_seed": "#FFE066",
+    "leaf_green": "#3EC24E",
+    "leaf_dark": "#268F38",
+    "pine_body": "#FFB824",
+    "pine_shade": "#E38B10",
+    "pine_line": "#C76B08",
+    "pine_hi": "#FFE17D",
+    "org_body": "#FF8A1F",
+    "org_shade": "#DE600A",
+    "org_hi": "#FFC46B",
+    "org_pith": "#FFF3D1",
+    "rb_red": "#FF4D6D",
+    "rb_orange": "#FF9F1C",
+    "rb_yellow": "#FFE033",
+    "rb_green": "#4ADE80",
+    "rb_blue": "#38BDF8",
+    "rb_purple": "#A855F7",
+    "boot_body": "#6F9451",
+    "boot_shade": "#517039",
+    "boot_sole": "#465833",
+    "boot_patch": "#D6AE6E",
+    "boot_stink": "#A8E635",
+    "boot_stink_hi": "#D9FF7A",
+    "hand_left": "#FF5CA8",
+    "hand_left_hi": "#FFB3D9",
+    "hand_right": "#22D3EE",
+    "hand_right_hi": "#A5F3FC",
+    "combo_gold": "#FFD43B",
+    "combo_rim": "#FF6B35",
+    "cream": "#FFFDF5",
+    "cream_shade": "#F2E9D2",
+    "pill_shadow": "#C9B996",
+    "btn_green": "#43C653",
+    "btn_green_dark": "#2D9B3D",
+    "btn_green_hi": "#84E88E",
+    "btn_gold": "#FFB72B",
+    "btn_gold_dark": "#DC8B0E",
+    "btn_gold_hi": "#FFE07D",
+    "ribbon_pink": "#FF4B8B",
+    "ribbon_dark": "#C92B67",
+    "white": "#FFFFFF"
+  },
+  "asset_count": 39,
+  "assets": {
+    "bg_sunny_orchard": {
+      "file": "assets/bg_sunny_orchard.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "layer": "0_bg",
+      "group": "backdrop",
+      "note": "Illustrated Sunny Orchard 1920x1080 backdrop with open high-contrast central sky."
+    },
+    "fruit_watermelon_whole": {
+      "file": "assets/fruit_watermelon_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "watermelon",
+      "note": "Whole striped watermelon"
+    },
+    "fruit_watermelon_half_l": {
+      "file": "assets/fruit_watermelon_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "watermelon",
+      "note": "Sliced watermelon left half"
+    },
+    "fruit_watermelon_half_r": {
+      "file": "assets/fruit_watermelon_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "watermelon",
+      "note": "Sliced watermelon right half"
+    },
+    "fruit_banana_whole": {
+      "file": "assets/fruit_banana_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "banana",
+      "note": "Whole curved banana"
+    },
+    "fruit_banana_half_l": {
+      "file": "assets/fruit_banana_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "banana",
+      "note": "Sliced banana left half"
+    },
+    "fruit_banana_half_r": {
+      "file": "assets/fruit_banana_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "banana",
+      "note": "Sliced banana right half"
+    },
+    "fruit_strawberry_whole": {
+      "file": "assets/fruit_strawberry_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "strawberry",
+      "note": "Whole glossy strawberry"
+    },
+    "fruit_strawberry_half_l": {
+      "file": "assets/fruit_strawberry_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "strawberry",
+      "note": "Sliced strawberry left half"
+    },
+    "fruit_strawberry_half_r": {
+      "file": "assets/fruit_strawberry_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "strawberry",
+      "note": "Sliced strawberry right half"
+    },
+    "fruit_pineapple_whole": {
+      "file": "assets/fruit_pineapple_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "pineapple",
+      "note": "Whole golden pineapple"
+    },
+    "fruit_pineapple_half_l": {
+      "file": "assets/fruit_pineapple_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "pineapple",
+      "note": "Sliced pineapple top half"
+    },
+    "fruit_pineapple_half_r": {
+      "file": "assets/fruit_pineapple_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "pineapple",
+      "note": "Sliced pineapple bottom half"
+    },
+    "fruit_orange_whole": {
+      "file": "assets/fruit_orange_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "orange",
+      "note": "Whole bright tangerine orange"
+    },
+    "fruit_orange_half_l": {
+      "file": "assets/fruit_orange_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "orange",
+      "note": "Sliced orange left half"
+    },
+    "fruit_orange_half_r": {
+      "file": "assets/fruit_orange_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "orange",
+      "note": "Sliced orange right half"
+    },
+    "fruit_starfruit_whole": {
+      "file": "assets/fruit_starfruit_whole.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "starfruit",
+      "note": "Special Rainbow Starfruit that triggers Fruit Shower frenzy"
+    },
+    "fruit_starfruit_half_l": {
+      "file": "assets/fruit_starfruit_half_l.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "starfruit",
+      "note": "Sliced starfruit left half"
+    },
+    "fruit_starfruit_half_r": {
+      "file": "assets/fruit_starfruit_half_r.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_fruits",
+      "group": "starfruit",
+      "note": "Sliced starfruit right half"
+    },
+    "hazard_stinky_boot": {
+      "file": "assets/hazard_stinky_boot.png",
+      "size": [
+        280,
+        280
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "3_hazards",
+      "group": "hazard",
+      "note": "Goofy cartoon Stinky Boot hazard for 60s Arcade mode (wobbles and goes boing, -5 pts, never ends run)."
+    },
+    "fx_splash_red": {
+      "file": "assets/fx_splash_red.png",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Red juice splash"
+    },
+    "fx_splash_yellow": {
+      "file": "assets/fx_splash_yellow.png",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Yellow juice splash"
+    },
+    "fx_splash_orange": {
+      "file": "assets/fx_splash_orange.png",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Orange juice splash"
+    },
+    "fx_splash_pink": {
+      "file": "assets/fx_splash_pink.png",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Pink berry juice splash"
+    },
+    "fx_splash_rainbow": {
+      "file": "assets/fx_splash_rainbow.png",
+      "size": [
+        380,
+        380
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Rainbow Starfruit frenzy splash"
+    },
+    "fx_swoosh_ribbon": {
+      "file": "assets/fx_swoosh_ribbon.png",
+      "size": [
+        256,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "4_fx",
+      "group": "fx",
+      "note": "Tintable tapered paint-swoosh trail segment"
+    },
+    "fx_hand_star_left": {
+      "file": "assets/fx_hand_star_left.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "5_cursors",
+      "group": "fx",
+      "note": "Chunky hand cursor star (fx_hand_star_left)"
+    },
+    "fx_hand_star_right": {
+      "file": "assets/fx_hand_star_right.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "5_cursors",
+      "group": "fx",
+      "note": "Chunky hand cursor star (fx_hand_star_right)"
+    },
+    "fx_combo_burst": {
+      "file": "assets/fx_combo_burst.png",
+      "size": [
+        380,
+        260
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "6_hud_fx",
+      "group": "fx",
+      "note": "Text-free 12-point combo starburst badge"
+    },
+    "hud_pill_score": {
+      "file": "assets/hud_pill_score.png",
+      "size": [
+        340,
+        110
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Chunky cream score/counter pill"
+    },
+    "hud_pill_back": {
+      "file": "assets/hud_pill_back.png",
+      "size": [
+        180,
+        78
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Rounded back pill with espresso arrow"
+    },
+    "hud_timer_ring_bg": {
+      "file": "assets/hud_timer_ring_bg.png",
+      "size": [
+        156,
+        156
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "60s Arcade countdown ring track"
+    },
+    "hud_timer_ring_fill": {
+      "file": "assets/hud_timer_ring_fill.png",
+      "size": [
+        156,
+        156
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Radial timer ring progress arc (reference fill)"
+    },
+    "hud_card_mode_toddler": {
+      "file": "assets/hud_card_mode_toddler.png",
+      "size": [
+        620,
+        360
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Toddler Endless mode card base"
+    },
+    "hud_card_mode_arcade": {
+      "file": "assets/hud_card_mode_arcade.png",
+      "size": [
+        620,
+        360
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "60s Arcade mode card base"
+    },
+    "hud_btn_play_again": {
+      "file": "assets/hud_btn_play_again.png",
+      "size": [
+        420,
+        112
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Primary green Play Again button base"
+    },
+    "hud_btn_secondary": {
+      "file": "assets/hud_btn_secondary.png",
+      "size": [
+        420,
+        112
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Secondary warm-gold button base"
+    },
+    "hud_ribbon_new_best": {
+      "file": "assets/hud_ribbon_new_best.png",
+      "size": [
+        380,
+        104
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "Text-free NEW BEST celebration ribbon"
+    },
+    "hud_panel_round_over": {
+      "file": "assets/hud_panel_round_over.png",
+      "size": [
+        960,
+        680
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "7_hud",
+      "group": "hud",
+      "note": "60s Arcade Round Over celebration card frame"
+    }
+  }
+}

@@ -1,0 +1,1397 @@
+{
+  "version": 1,
+  "issue": "MESSY-17 Sled Surfers webcam prototype: UI/UX and visual design",
+  "units": "px",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "coords": "each asset's own image space; origin top-left, +x right, +y down; anchor = point / size",
+  "rotation": "radians in engine (PixiJS sprite.rotation); degrees in this doc where marked",
+  "ink_width": 6,
+  "palette": {
+    "ink": "#17325C",
+    "sky_top": "#3FA9F5",
+    "sky_bottom": "#C8ECFF",
+    "ice_light": "#D4F3FF",
+    "ice": "#8FD6F6",
+    "ice_deep": "#4FB2E6",
+    "ice_shadow": "#2E86C9",
+    "snow": "#FFFFFF",
+    "snow_shade": "#DDF0FB",
+    "snow_shadow": "#B3D7EF",
+    "puffin": "#24273F",
+    "puffin_hi": "#3A3F63",
+    "face_white": "#F4F7FF",
+    "beanie": "#FF4D5E",
+    "beanie_dark": "#D8314A",
+    "scarf": "#FFD23F",
+    "scarf_stripe": "#1FB5A8",
+    "tube": "#3EE07F",
+    "tube_dark": "#1FA65A",
+    "tube_hi": "#B8FFD3",
+    "coin": "#FFC928",
+    "coin_dark": "#E89A00",
+    "coin_hi": "#FFF0A8",
+    "gem": "#FF5FC8",
+    "gem_dark": "#D13A9E",
+    "gem_hi": "#FFC2EC",
+    "pine": "#2FA36B",
+    "pine_dark": "#1E7A50",
+    "trunk": "#8A5A3C",
+    "plow": "#FFC21A",
+    "plow_dark": "#E09A00",
+    "blade": "#FF6A3D",
+    "blade_dark": "#D84A22",
+    "glass": "#BFE8FF",
+    "tire": "#2B2F45",
+    "lamp": "#FFE27A",
+    "ok": "#36D67A",
+    "max": "#FFB020",
+    "over": "#FF4D4D",
+    "neutral": "#FFFFFF",
+    "lost": "#9AA8BF",
+    "hud_glass": "#17325C",
+    "white": "#FFFFFF",
+    "pink_tag": "#FF4F9A",
+    "heart": "#FF4D6D",
+    "heart_dark": "#D62E52",
+    "heart_hi": "#FFC1CE",
+    "heart_empty": "#3A5680",
+    "pad": "#FFC21A",
+    "pad_dark": "#E8950A",
+    "pad_glow": "#FFF1A6",
+    "pad_edge": "#FFFFFF",
+    "boost": "#FFD23F",
+    "boost_clean": "#5BE38A",
+    "slip_cyan": "#BDEEFF",
+    "slip_white": "#FFFFFF"
+  },
+  "fonts": {
+    "css": "fonts/fonts.css",
+    "numbers": "Lilita One (OFL) fonts/lilita-one/",
+    "labels": "Fredoka 600-700 (OFL, variable) fonts/fredoka/",
+    "title": "Luckiest Guy (Apache-2.0) fonts/luckiest-guy/, wordmark is a baked PNG",
+    "runtime": "self-hosted; no Google Fonts requests at runtime"
+  },
+  "mode": "endless run (no progress rail)",
+  "legal": "All assets are original vector art authored in build_sled.py. No logos, characters, sprites, fonts or screenshots from the commercial game are used. 'SLED SURFERS (prototype)' is an internal working title only.",
+  "layer_order_back_to_front": {
+    "0_sky": "static full-frame sky",
+    "1_far_parallax": "mountains + ice city, slow parallax, bottom on horizon",
+    "2_ground": "snow banks then ice chute, projected rows (tile textures)",
+    "3_track_decals": "ramps and markings lying on the track",
+    "4_world_depth_sorted": "obstacles, pickups, scenery; sort far->near by depth z",
+    "5_rider_shadow": "part of player sprite (baked)",
+    "6_rider": "player sprite",
+    "7_fx": "snow spray, sparkles, puffs",
+    "8_speedlines": "radial speed lines",
+    "9_steer_cues": "chevrons beside the rider",
+    "10_hud": "HUD organisms",
+    "11_overlay": "title, prompts, pause, tracking-lost",
+    "12_debug": "pose skeleton debug (dev only)"
+  },
+  "assets": {
+    "player_center": {
+      "file": "player_center.png",
+      "svg": "svg_src/player_center.svg",
+      "width": 320,
+      "height": 300,
+      "mode": "RGBA",
+      "layer": "6_rider",
+      "group": "character",
+      "points": {
+        "ground": {
+          "x": 160,
+          "y": 268,
+          "anchor": [
+            0.5,
+            0.8933
+          ]
+        },
+        "tube_center": {
+          "x": 160,
+          "y": 214,
+          "anchor": [
+            0.5,
+            0.7133
+          ]
+        },
+        "spray_left": {
+          "x": 26,
+          "y": 236,
+          "anchor": [
+            0.0813,
+            0.7867
+          ]
+        },
+        "spray_right": {
+          "x": 294,
+          "y": 236,
+          "anchor": [
+            0.9187,
+            0.7867
+          ]
+        },
+        "sparkle_head": {
+          "x": 160,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.1333
+          ]
+        }
+      },
+      "note": "Puffin 'Pip' in a mint snow tube, seen from the chase camera. Swap centre/lean at |steer|>=0.35; add sprite.rotation = steer*6deg on top."
+    },
+    "player_lean_left": {
+      "file": "player_lean_left.png",
+      "svg": "svg_src/player_lean_left.svg",
+      "width": 320,
+      "height": 300,
+      "mode": "RGBA",
+      "layer": "6_rider",
+      "group": "character",
+      "points": {
+        "ground": {
+          "x": 160,
+          "y": 268,
+          "anchor": [
+            0.5,
+            0.8933
+          ]
+        },
+        "tube_center": {
+          "x": 160,
+          "y": 214,
+          "anchor": [
+            0.5,
+            0.7133
+          ]
+        },
+        "spray_left": {
+          "x": 26,
+          "y": 236,
+          "anchor": [
+            0.0813,
+            0.7867
+          ]
+        },
+        "spray_right": {
+          "x": 294,
+          "y": 236,
+          "anchor": [
+            0.9187,
+            0.7867
+          ]
+        },
+        "sparkle_head": {
+          "x": 160,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.1333
+          ]
+        }
+      },
+      "note": "Puffin 'Pip' in a mint snow tube, seen from the chase camera. Swap centre/lean at |steer|>=0.35; add sprite.rotation = steer*6deg on top."
+    },
+    "player_lean_right": {
+      "file": "player_lean_right.png",
+      "svg": "svg_src/player_lean_right.svg",
+      "width": 320,
+      "height": 300,
+      "mode": "RGBA",
+      "layer": "6_rider",
+      "group": "character",
+      "points": {
+        "ground": {
+          "x": 160,
+          "y": 268,
+          "anchor": [
+            0.5,
+            0.8933
+          ]
+        },
+        "tube_center": {
+          "x": 160,
+          "y": 214,
+          "anchor": [
+            0.5,
+            0.7133
+          ]
+        },
+        "spray_left": {
+          "x": 26,
+          "y": 236,
+          "anchor": [
+            0.0813,
+            0.7867
+          ]
+        },
+        "spray_right": {
+          "x": 294,
+          "y": 236,
+          "anchor": [
+            0.9187,
+            0.7867
+          ]
+        },
+        "sparkle_head": {
+          "x": 160,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.1333
+          ]
+        }
+      },
+      "note": "Puffin 'Pip' in a mint snow tube, seen from the chase camera. Swap centre/lean at |steer|>=0.35; add sprite.rotation = steer*6deg on top."
+    },
+    "obs_pine": {
+      "file": "obs_pine.png",
+      "svg": "svg_src/obs_pine.svg",
+      "width": 300,
+      "height": 460,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "obstacle",
+      "points": {
+        "base": {
+          "x": 150,
+          "y": 448,
+          "anchor": [
+            0.5,
+            0.9739
+          ]
+        }
+      },
+      "note": "Snowy pine. Also used as roadside scenery off-track.",
+      "hitbox_px": [
+        70,
+        300,
+        230,
+        448
+      ],
+      "effect": "bonk: speed x0.55, camera shake"
+    },
+    "obs_lamp_post": {
+      "file": "obs_lamp_post.png",
+      "svg": "svg_src/obs_lamp_post.svg",
+      "width": 160,
+      "height": 460,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "obstacle",
+      "points": {
+        "base": {
+          "x": 80,
+          "y": 446,
+          "anchor": [
+            0.5,
+            0.9696
+          ]
+        }
+      },
+      "note": "Candy-striped street lamp. Chunky so it survives a TV at 3 m.",
+      "hitbox_px": [
+        52,
+        40,
+        108,
+        446
+      ],
+      "effect": "bonk: speed x0.6"
+    },
+    "obs_snowplow": {
+      "file": "obs_snowplow.png",
+      "svg": "svg_src/obs_snowplow.svg",
+      "width": 520,
+      "height": 360,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "obstacle",
+      "points": {
+        "base": {
+          "x": 260,
+          "y": 346,
+          "anchor": [
+            0.5,
+            0.9611
+          ]
+        }
+      },
+      "note": "Front view of a snowplough truck; the widest blocker. Hazard-striped blade reads at a glance.",
+      "hitbox_px": [
+        20,
+        60,
+        500,
+        346
+      ],
+      "effect": "big bonk: speed x0.35, 250 ms shake",
+      "behaviour": "may cross the track sideways like the original's road traffic"
+    },
+    "obs_ice_wall": {
+      "file": "obs_ice_wall.png",
+      "svg": "svg_src/obs_ice_wall.svg",
+      "width": 440,
+      "height": 240,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "obstacle",
+      "points": {
+        "base": {
+          "x": 220,
+          "y": 232,
+          "anchor": [
+            0.5,
+            0.9667
+          ]
+        }
+      },
+      "note": "Low ice-block barricade with hazard board; spans about one lane.",
+      "hitbox_px": [
+        20,
+        10,
+        420,
+        232
+      ],
+      "effect": "bonk: speed x0.5"
+    },
+    "ramp_jump": {
+      "file": "ramp_jump.png",
+      "svg": "svg_src/ramp_jump.svg",
+      "width": 440,
+      "height": 240,
+      "mode": "RGBA",
+      "layer": "3_track_decals",
+      "group": "feature",
+      "points": {
+        "base": {
+          "x": 220,
+          "y": 230,
+          "anchor": [
+            0.5,
+            0.9583
+          ]
+        }
+      },
+      "note": "Jump ramp (good thing). Yellow up-chevrons say 'go here', the opposite of red hazard stripes.",
+      "hitbox_px": [
+        40,
+        40,
+        400,
+        230
+      ],
+      "effect": "air: 700 ms, rider scale 1.15, shadow shrinks to 60%"
+    },
+    "scenery_ice_tower": {
+      "file": "scenery_ice_tower.png",
+      "svg": "svg_src/scenery_ice_tower.svg",
+      "width": 300,
+      "height": 560,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "scenery",
+      "points": {
+        "base": {
+          "x": 150,
+          "y": 550,
+          "anchor": [
+            0.5,
+            0.9821
+          ]
+        }
+      },
+      "note": "Ice-city tower cluster for the roadside (off-track only, no collision)."
+    },
+    "scenery_cabin": {
+      "file": "scenery_cabin.png",
+      "svg": "svg_src/scenery_cabin.svg",
+      "width": 360,
+      "height": 340,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "scenery",
+      "points": {
+        "base": {
+          "x": 180,
+          "y": 330,
+          "anchor": [
+            0.5,
+            0.9706
+          ]
+        }
+      },
+      "note": "Roadside cabin with lit windows (off-track, no collision)."
+    },
+    "pickup_coin": {
+      "file": "pickup_coin.png",
+      "svg": "svg_src/pickup_coin.svg",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "pickup",
+      "points": {
+        "center": {
+          "x": 64,
+          "y": 64,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Gold coin with snowflake emblem (original). Lines of 5-8 along the fast line.",
+      "hitbox_px": [
+        16,
+        16,
+        112,
+        112
+      ],
+      "value": 1,
+      "idle": "spin: scale.x = cos(t*2pi/900ms), bob 6px"
+    },
+    "pickup_gem": {
+      "file": "pickup_gem.png",
+      "svg": "svg_src/pickup_gem.svg",
+      "width": 120,
+      "height": 128,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "pickup",
+      "points": {
+        "center": {
+          "x": 60,
+          "y": 64,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Rare pink gem (bonus). One per 400 m or so.",
+      "hitbox_px": [
+        12,
+        8,
+        108,
+        120
+      ],
+      "value": 1,
+      "idle": "bob 8px, sparkle every 1200 ms"
+    },
+    "fx_speedline": {
+      "file": "fx_speedline.png",
+      "svg": "svg_src/fx_speedline.svg",
+      "width": 32,
+      "height": 400,
+      "mode": "RGBA",
+      "layer": "8_speedlines",
+      "group": "fx",
+      "points": {
+        "tail": {
+          "x": 16,
+          "y": 0,
+          "anchor": [
+            0.5,
+            0.0
+          ]
+        },
+        "head": {
+          "x": 16,
+          "y": 400,
+          "anchor": [
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "note": "Rotate so the head points away from the vanishing point; see style guide for spawn rules."
+    },
+    "fx_snow_puff": {
+      "file": "fx_snow_puff.png",
+      "svg": "svg_src/fx_snow_puff.svg",
+      "width": 200,
+      "height": 140,
+      "mode": "RGBA",
+      "layer": "7_fx",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 100,
+          "y": 90,
+          "anchor": [
+            0.5,
+            0.6429
+          ]
+        }
+      },
+      "note": "Snow spray / landing puff particle. Tint stays white."
+    },
+    "fx_sparkle": {
+      "file": "fx_sparkle.png",
+      "svg": "svg_src/fx_sparkle.svg",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "layer": "7_fx",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 48,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Pickup sparkle; tint gold for coins, pink for gems."
+    },
+    "bg_sky": {
+      "file": "bg_sky.png",
+      "svg": "svg_src/bg_sky.svg",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "layer": "0_sky",
+      "group": "environment",
+      "points": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "anchor": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "note": "Full-frame sky, static."
+    },
+    "bg_far": {
+      "file": "bg_far.png",
+      "svg": "svg_src/bg_far.svg",
+      "width": 1920,
+      "height": 420,
+      "mode": "RGBA",
+      "layer": "1_far_parallax",
+      "group": "environment",
+      "points": {
+        "horizon_left": {
+          "x": 0,
+          "y": 420,
+          "anchor": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "note": "Distant mountains and ice-city skyline. Hazed so gameplay sprites pop in front.",
+      "tiling": "horizontal, period 1920",
+      "parallax": "x offset = -steer_integral*0.05; bottom edge sits on the horizon line"
+    },
+    "tile_ice": {
+      "file": "tile_ice.png",
+      "svg": "svg_src/tile_ice.svg",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "layer": "2_ground",
+      "group": "environment",
+      "points": {},
+      "note": "Ice-chute surface. Map u across the track (2 repeats per track width), v along depth.",
+      "tiling": "seamless both axes; streaks run along v (downhill)"
+    },
+    "tile_snow": {
+      "file": "tile_snow.png",
+      "svg": "svg_src/tile_snow.svg",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "layer": "2_ground",
+      "group": "environment",
+      "points": {},
+      "note": "Snow banks either side of the chute.",
+      "tiling": "seamless both axes"
+    },
+    "hud_plate": {
+      "file": "hud_plate.png",
+      "svg": "svg_src/hud_plate.svg",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {},
+      "note": "Atom: navy glass plate. NineSliceSprite; every counter sits on it.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      }
+    },
+    "hud_icon_coin": {
+      "file": "hud_icon_coin.png",
+      "svg": "svg_src/hud_icon_coin.svg",
+      "width": 80,
+      "height": 80,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 40,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: coin icon."
+    },
+    "hud_icon_gem": {
+      "file": "hud_icon_gem.png",
+      "svg": "svg_src/hud_icon_gem.svg",
+      "width": 80,
+      "height": 80,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 40,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: gem icon."
+    },
+    "hud_icon_distance": {
+      "file": "hud_icon_distance.png",
+      "svg": "svg_src/hud_icon_distance.svg",
+      "width": 80,
+      "height": 80,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 40,
+          "y": 40,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: chequered flag, used for the distance and BEST counters."
+    },
+    "hud_btn_pause": {
+      "file": "hud_btn_pause.png",
+      "svg": "svg_src/hud_btn_pause.svg",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 60,
+          "y": 60,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: pause. TV has no touch, so it is a status light for the hands-up pause gesture.",
+      "states": {
+        "idle": "as drawn, alpha 0.85",
+        "hold": "engine draws a 10 px white arc ring r=62 filling over 1200 ms while both hands are above the head",
+        "paused": "scale 1.1 + pause overlay"
+      }
+    },
+    "hud_progress_track": {
+      "file": "hud_progress_track.png",
+      "svg": "svg_src/hud_progress_track.svg",
+      "width": 64,
+      "height": 560,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "bottom": {
+          "x": 32,
+          "y": 548,
+          "anchor": [
+            0.5,
+            0.9786
+          ]
+        },
+        "top": {
+          "x": 32,
+          "y": 12,
+          "anchor": [
+            0.5,
+            0.0214
+          ]
+        }
+      },
+      "note": "Atom: vertical progress rail background.",
+      "status": "unused (checkpoint mode)"
+    },
+    "hud_progress_fill": {
+      "file": "hud_progress_fill.png",
+      "svg": "svg_src/hud_progress_fill.svg",
+      "width": 64,
+      "height": 560,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "bottom": {
+          "x": 32,
+          "y": 546,
+          "anchor": [
+            0.5,
+            0.975
+          ]
+        }
+      },
+      "note": "Atom: rail fill. Mask from the bottom by progress 0..1 (inner height 532 px).",
+      "status": "unused (checkpoint mode)"
+    },
+    "hud_progress_badge": {
+      "file": "hud_progress_badge.png",
+      "svg": "svg_src/hud_progress_badge.svg",
+      "width": 112,
+      "height": 112,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 56,
+          "y": 56,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: % badge riding the top of the fill; text live (Lilita One 36 px, ink).",
+      "status": "unused (checkpoint mode)"
+    },
+    "hud_tilt_dial": {
+      "file": "hud_tilt_dial.png",
+      "svg": "svg_src/hud_tilt_dial.svg",
+      "width": 520,
+      "height": 280,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "pivot": {
+          "x": 260,
+          "y": 258,
+          "anchor": [
+            0.5,
+            0.9214
+          ]
+        }
+      },
+      "note": "Atom: arc gauge. Colour zones are the control legend; the marker rides on it.",
+      "radius_px": 200,
+      "band_px": 40,
+      "angle_convention": "0 deg up; +ve = steer right; marker angle = clamp(theta, -50, 50)",
+      "zones_deg": {
+        "dead_zone": [
+          -6,
+          6
+        ],
+        "steer_ramp": [
+          6,
+          30
+        ],
+        "full_lock": [
+          30,
+          40
+        ],
+        "over_tilt": [
+          40,
+          50
+        ]
+      }
+    },
+    "hud_tilt_marker": {
+      "file": "hud_tilt_marker.png",
+      "svg": "svg_src/hud_tilt_marker.svg",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 50,
+          "anchor": [
+            0.5,
+            0.5208
+          ]
+        }
+      },
+      "note": "Atom: tube-shaped marker on the dial. Position = polar(theta, 200 px) about the dial pivot; rotation = theta.",
+      "tint": "white base; tint by state (neutral #FFFFFF, ok #36D67A, full lock #FFB020, over #FF4D4D, lost #9AA8BF)"
+    },
+    "hud_tilt_armbar": {
+      "file": "hud_tilt_armbar.png",
+      "svg": "svg_src/hud_tilt_armbar.svg",
+      "width": 300,
+      "height": 60,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "pivot": {
+          "x": 150,
+          "y": 30,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: 'your arms' bar. Pivot sits on the dial pivot raised 118 px; rotation = theta, so it literally mirrors the arm line.",
+      "tint": "white base; tint by state, same as marker"
+    },
+    "hud_chevron": {
+      "file": "hud_chevron.png",
+      "svg": "svg_src/hud_chevron.svg",
+      "width": 96,
+      "height": 128,
+      "mode": "RGBA",
+      "layer": "9_steer_cues",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 64,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: steering cue, drawn pointing right.",
+      "tint": "state colour",
+      "mirror": "scale.x = -1 for left"
+    },
+    "hud_cam_frame": {
+      "file": "hud_cam_frame.png",
+      "svg": "svg_src/hud_cam_frame.svg",
+      "width": 432,
+      "height": 264,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "window_origin": {
+          "x": 24,
+          "y": 24,
+          "anchor": [
+            0.0556,
+            0.0909
+          ]
+        }
+      },
+      "note": "Atom: camera-inset frame. Video window 384x216 at (24,24), mirrored.",
+      "window_px": [
+        24,
+        24,
+        384,
+        216
+      ],
+      "tint": "white border; tint by control state"
+    },
+    "hud_pose_arms_out": {
+      "file": "hud_pose_arms_out.png",
+      "svg": "svg_src/hud_pose_arms_out.svg",
+      "width": 220,
+      "height": 170,
+      "mode": "RGBA",
+      "layer": "11_overlay",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 110,
+          "y": 85,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Atom: pictogram for 'arms out wide' (start, calibrate, re-acquire).",
+      "tint": "white; grey #9AA8BF when tracking is lost"
+    },
+    "title_wordmark": {
+      "file": "title_wordmark.png",
+      "svg": "svg_src/title_wordmark.svg",
+      "width": 1280,
+      "height": 460,
+      "mode": "RGBA",
+      "layer": "11_overlay",
+      "group": "title",
+      "points": {
+        "center": {
+          "x": 640,
+          "y": 230,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Internal working-title lettering (Luckiest Guy, OFL, re-set per letter with bounce, ice/gold fills, snow cap). Not the commercial logo."
+    },
+    "hud_heart_full": {
+      "file": "hud_heart_full.png",
+      "svg": "svg_src/hud_heart_full.svg",
+      "width": 96,
+      "height": 88,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 42,
+          "anchor": [
+            0.5,
+            0.4773
+          ]
+        }
+      },
+      "note": "Atom: full life heart. Used in the hearts molecule and (scaled) as the heart pickup's HUD ghost.",
+      "atomic_level": "atom",
+      "states": {
+        "full": "as drawn",
+        "pop_gain": "tween: scale 0 -> 1.3 (180 ms, ease-out back) -> 1.0 (120 ms); white flash 80 ms",
+        "last_life_pulse": "tween: scale 1.0 -> 1.12 -> 1.0 over 1200 ms, sine ease, loop; soft heart_hi glow ring alpha 0 -> 0.6 -> 0"
+      }
+    },
+    "hud_heart_empty": {
+      "file": "hud_heart_empty.png",
+      "svg": "svg_src/hud_heart_empty.svg",
+      "width": 96,
+      "height": 88,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 42,
+          "anchor": [
+            0.5,
+            0.4773
+          ]
+        }
+      },
+      "note": "Atom: lost life. Hollow slot, so the three-heart row always shows the maximum of 3.",
+      "atomic_level": "atom"
+    },
+    "hud_heart_crack": {
+      "file": "hud_heart_crack.png",
+      "svg": "svg_src/hud_heart_crack.svg",
+      "width": 96,
+      "height": 88,
+      "mode": "RGBA",
+      "layer": "10_hud",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 48,
+          "y": 42,
+          "anchor": [
+            0.5,
+            0.4773
+          ]
+        }
+      },
+      "note": "Atom: cracked heart, the middle frame of the life-lost animation (full -> crack -> halves fall -> empty).",
+      "atomic_level": "atom",
+      "animation_frames": {
+        "life_lost": [
+          {
+            "t_ms": 0,
+            "sprite": "hud_heart_full",
+            "scale": 1.0
+          },
+          {
+            "t_ms": 60,
+            "sprite": "hud_heart_crack",
+            "scale": 1.18,
+            "shake_px": 4
+          },
+          {
+            "t_ms": 220,
+            "sprite": "hud_heart_crack",
+            "scale": 1.1,
+            "shake_px": 3
+          },
+          {
+            "t_ms": 300,
+            "sprite": "hud_heart_crack split",
+            "note": "draw hud_heart_crack twice, clipped left/right of x=48; halves slide apart 10 px and fall 26 px, rotate -18/+18 deg, fade to 0 by 620 ms"
+          },
+          {
+            "t_ms": 620,
+            "sprite": "hud_heart_empty",
+            "scale": 1.0
+          }
+        ]
+      }
+    },
+    "pickup_heart": {
+      "file": "pickup_heart.png",
+      "svg": "svg_src/pickup_heart.svg",
+      "width": 128,
+      "height": 132,
+      "mode": "RGBA",
+      "layer": "4_world_depth_sorted",
+      "group": "pickup",
+      "points": {
+        "center": {
+          "x": 64,
+          "y": 66,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "Rare heart pickup that gives back one life, capped at 3. Floats like a coin, ~70 px/z above the snow.",
+      "hitbox_px": [
+        14,
+        16,
+        114,
+        116
+      ],
+      "value": 1,
+      "cap": 3,
+      "idle": "bob 8 px over 1400 ms; glow ring breathes alpha 0.18-0.4 over 1600 ms; beat: scale 1 -> 1.06 at 1.0 Hz",
+      "spawn": "rare; only when lives < 3; see gameplay-update-lives-boost.md"
+    },
+    "decal_speed_pad": {
+      "file": "decal_speed_pad.png",
+      "svg": "svg_src/decal_speed_pad.svg",
+      "width": 320,
+      "height": 440,
+      "mode": "RGBA",
+      "layer": "3_track_decals",
+      "group": "feature",
+      "points": {
+        "center": {
+          "x": 160,
+          "y": 220,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        },
+        "near_edge": {
+          "x": 160,
+          "y": 418,
+          "anchor": [
+            0.5,
+            0.95
+          ]
+        },
+        "far_edge": {
+          "x": 160,
+          "y": 22,
+          "anchor": [
+            0.5,
+            0.05
+          ]
+        }
+      },
+      "note": "Speed pad: flat glowing chevron pad painted on the chute. Top-down texture; the renderer projects it onto the chute surface.",
+      "atomic_level": "n/a (world decal)",
+      "view": "top-down; the top of the image is the far edge (toward the horizon, the travel direction). Chevrons point up-image, away from the camera.",
+      "footprint_world": {
+        "lane_width": 0.62,
+        "depth_z": 1.1,
+        "note": "lane units: chute spans lane_x -1..1. depth in z units (rider at z 1.22)."
+      },
+      "projection": {
+        "method": "draw as a ground quad (PixiJS MeshPlane or PerspectiveMesh), not a billboard",
+        "corners_world": "for pad centre (lx, zc): far-left (lx-0.31, zc+0.55), far-right (lx+0.31, zc+0.55), near-right (lx+0.31, zc-0.55), near-left (lx-0.31, zc-0.55)",
+        "project": "screen_x = cx(z) + lane_x*HW/z ; screen_y = HZ + FOC/z  (style guide section 4)",
+        "approx_sprite": "if quads are awkward: anchor 0.5,0.5 at the projected centre; scale.x = (0.62*HW/zc)/320 ; scale.y = scale.x * (FOC/HW) * (zc^2 / (zc^2 - 0.55^2)) ; skew.x = dx(cx)/dy from the bend. Exact only on straight chute; use the quad on bends.",
+        "foreshorten_ratio_at_rider": "FOC/HW = 0.617, so a top-down square reads ~62% as tall as wide near the rider"
+      },
+      "hitbox": "rider lane_x within +-0.31 of pad lx (+-0.12 tube margin) and rider z crossing the pad's near edge",
+      "shimmer": "see style guide: chevrons light up in sequence far->near (top->bottom) every 900 ms; glow ring alpha 0.35-0.7 over 1200 ms"
+    },
+    "decal_speed_pad_shimmer": {
+      "file": "decal_speed_pad_shimmer.png",
+      "svg": "svg_src/decal_speed_pad_shimmer.svg",
+      "width": 320,
+      "height": 440,
+      "mode": "RGBA",
+      "layer": "3_track_decals",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 160,
+          "y": 220,
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "note": "White chevron overlay for the speed-pad shimmer (additive). Same footprint and projection as decal_speed_pad.",
+      "blend": "add",
+      "usage": "overlay on decal_speed_pad with the same quad; mask to one chevron band at a time (top band y 70-190, middle 180-300, bottom 290-410 in image px) and fade alpha 0 -> 0.85 -> 0 over 300 ms per band, 150 ms apart, repeat every 900 ms"
+    },
+    "fx_boost_burst": {
+      "file": "fx_boost_burst.png",
+      "svg": "svg_src/fx_boost_burst.svg",
+      "width": 900,
+      "height": 280,
+      "mode": "RGBA",
+      "layer": "7_fx",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 450,
+          "y": 164,
+          "anchor": [
+            0.5,
+            0.5857
+          ]
+        },
+        "ground": {
+          "x": 450,
+          "y": 218,
+          "anchor": [
+            0.5,
+            0.7786
+          ]
+        }
+      },
+      "note": "Landing-boost burst: expanding foreshortened white/pale-cyan snow ring on the snow around the tube, with snow-spray puffs kicking outward and a few small sparkles (warm yellow on sparkles only).",
+      "animation": "spawn centred on the tube on the snow plane (pivot = ground point), layer 7, drawn before the rider so the tube sits on top of the ring. 350 ms total: scale 0.6 -> 1.3 (ease-out cubic), alpha 1.0 -> 0 (hold to 120 ms, then fade). Puffs drift outward 20-40 px; sparkles twinkle (scale 0.6 -> 1 -> 0.4). Speed lines x2 for 600 ms, then back over 400 ms. Never overlap the tilt gauge: the sprite is clipped 14 px below the ground point, and even at 1.4x that front edge (about 20 px below the ground point) stays above the gauge top (y 760) while the rider ground is at y ~733.",
+      "pivot": "ground: align with the rider ground point",
+      "clip_below_ground_px": 14
+    },
+    "fx_boost_burst_clean": {
+      "file": "fx_boost_burst_clean.png",
+      "svg": "svg_src/fx_boost_burst_clean.svg",
+      "width": 900,
+      "height": 280,
+      "mode": "RGBA",
+      "layer": "7_fx",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 450,
+          "y": 164,
+          "anchor": [
+            0.5,
+            0.5857
+          ]
+        },
+        "ground": {
+          "x": 450,
+          "y": 218,
+          "anchor": [
+            0.5,
+            0.7786
+          ]
+        }
+      },
+      "note": "Clean-landing variant: a little bigger, with a second inner ring and extra gold sparkles, when the arms are level at touchdown.",
+      "animation": "spawn centred on the tube on the snow plane (pivot = ground point), layer 7, drawn before the rider so the tube sits on top of the ring. 350 ms total: scale 0.6 -> 1.3 (ease-out cubic), alpha 1.0 -> 0 (hold to 120 ms, then fade). Puffs drift outward 20-40 px; sparkles twinkle (scale 0.6 -> 1 -> 0.4). Speed lines x2 for 600 ms, then back over 400 ms. Never overlap the tilt gauge: the sprite is clipped 14 px below the ground point, and even at 1.4x that front edge (about 20 px below the ground point) stays above the gauge top (y 760) while the rider ground is at y ~733. Clean: scale 0.6 -> 1.4 instead of 1.3.",
+      "pivot": "ground: align with the rider ground point",
+      "clip_below_ground_px": 14
+    },
+    "fx_pad_hit": {
+      "file": "fx_pad_hit.png",
+      "svg": "svg_src/fx_pad_hit.svg",
+      "width": 400,
+      "height": 240,
+      "mode": "RGBA",
+      "layer": "7_fx",
+      "group": "fx",
+      "points": {
+        "center": {
+          "x": 200,
+          "y": 150,
+          "anchor": [
+            0.5,
+            0.625
+          ]
+        },
+        "ground": {
+          "x": 200,
+          "y": 200,
+          "anchor": [
+            0.5,
+            0.8333
+          ]
+        }
+      },
+      "note": "Speed-pad hit VFX: three chunky upward yellow chevrons (billboard around the rider) with snow flecks.",
+      "animation": "on riding over a pad: scale 0.5 -> 1.1 over 300 ms, rise 40 px, alpha 1 -> 0 by 420 ms; 6 snow puffs from the tube edges; speed lines x2 for 500 ms"
+    },
+    "hud_ribbon_new_best": {
+      "file": "hud_ribbon_new_best.png",
+      "svg": "svg_src/hud_ribbon_new_best.svg",
+      "width": 600,
+      "height": 160,
+      "mode": "RGBA",
+      "layer": "11_overlay",
+      "group": "hud_atom",
+      "points": {
+        "center": {
+          "x": 300,
+          "y": 65,
+          "anchor": [
+            0.5,
+            0.4062
+          ]
+        }
+      },
+      "note": "Atom: gold ribbon banner for the results card when the run beats BEST.",
+      "atomic_level": "atom",
+      "label": "live text 'NEW BEST!' centred at (300, 66), Luckiest Guy or Fredoka 700 56 px, ink fill"
+    },
+    "fx_slipstream_a": {
+      "file": "fx_slipstream_a.png",
+      "svg": "svg_src/fx_slipstream_a.svg",
+      "width": 64,
+      "height": 640,
+      "mode": "RGBA",
+      "layer": "5b_slipstream",
+      "group": "fx",
+      "points": {
+        "head": {
+          "x": 32,
+          "y": 6,
+          "anchor": [
+            0.5,
+            0.0094
+          ]
+        },
+        "tail": {
+          "x": 32,
+          "y": 634,
+          "anchor": [
+            0.5,
+            0.9906
+          ]
+        }
+      },
+      "note": "Slipstream streak A: long straight white ribbon with pale-cyan glow, outline-free.",
+      "atomic_level": "n/a (world FX)",
+      "layer_note": "layer 5b_slipstream: above track decals and world sprites, behind the rider (5 rider shadow is baked into the rider sprite)",
+      "orientation": "head = end nearest the tube (top of image); tail trails back toward the camera"
+    },
+    "fx_slipstream_b": {
+      "file": "fx_slipstream_b.png",
+      "svg": "svg_src/fx_slipstream_b.svg",
+      "width": 96,
+      "height": 480,
+      "mode": "RGBA",
+      "layer": "5b_slipstream",
+      "group": "fx",
+      "points": {
+        "head": {
+          "x": 40,
+          "y": 6,
+          "anchor": [
+            0.4167,
+            0.0125
+          ]
+        },
+        "tail": {
+          "x": 62,
+          "y": 474,
+          "anchor": [
+            0.6458,
+            0.9875
+          ]
+        }
+      },
+      "note": "Slipstream streak B: shorter ribbon curving gently outward, outline-free.",
+      "atomic_level": "n/a (world FX)",
+      "layer_note": "layer 5b_slipstream: above track decals and world sprites, behind the rider (5 rider shadow is baked into the rider sprite)",
+      "orientation": "head = end nearest the tube (top of image); tail trails back toward the camera",
+      "mirror": "flip horizontally on the right side so the curve bends outward"
+    },
+    "fx_slipstream_c": {
+      "file": "fx_slipstream_c.png",
+      "svg": "svg_src/fx_slipstream_c.svg",
+      "width": 48,
+      "height": 560,
+      "mode": "RGBA",
+      "layer": "5b_slipstream",
+      "group": "fx",
+      "points": {
+        "head": {
+          "x": 24,
+          "y": 6,
+          "anchor": [
+            0.5,
+            0.0107
+          ]
+        },
+        "tail": {
+          "x": 24,
+          "y": 554,
+          "anchor": [
+            0.5,
+            0.9893
+          ]
+        }
+      },
+      "note": "Slipstream streak C: thin broken ribbon (two gaps), outline-free.",
+      "atomic_level": "n/a (world FX)",
+      "layer_note": "layer 5b_slipstream: above track decals and world sprites, behind the rider (5 rider shadow is baked into the rider sprite)",
+      "orientation": "head = end nearest the tube (top of image); tail trails back toward the camera"
+    },
+    "fx_speed_vignette": {
+      "file": "fx_speed_vignette.png",
+      "svg": "svg_src/fx_speed_vignette.svg",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "layer": "8_speedlines",
+      "group": "fx",
+      "points": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "anchor": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "note": "Soft pale-cyan edge glow for high speed, drawn over speed lines and under steering cues/HUD.",
+      "atomic_level": "n/a (screen FX)",
+      "blend": "normal (soft pale glow) or screen",
+      "alpha": "0 below speed01 0.55, linear to 0.45 at speed01 1.0; +0.1 during boosts, capped 0.55"
+    }
+  }
+}

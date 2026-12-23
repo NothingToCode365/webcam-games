@@ -1,0 +1,212 @@
+{
+  "game": "Fruit Splash",
+  "universe": "Messy Monkeys",
+  "version": 1,
+  "stage": {
+    "design_width_px": 1920,
+    "design_height_px": 1080,
+    "safe_margin_x_px": 80,
+    "safe_margin_y_px": 60,
+    "hud_top_zone_y_px": [
+      0,
+      180
+    ],
+    "fence_bottom_zone_y_px": [
+      940,
+      1080
+    ],
+    "playfield_apex_band_y_px": [
+      220,
+      560
+    ],
+    "playfield_spawn_x_px": [
+      220,
+      1700
+    ],
+    "playfield_spawn_y_px": 1140
+  },
+  "hand_tracking": {
+    "max_hands": 4,
+    "co_play_enabled": true,
+    "hitbox_radius_px": 78,
+    "fruit_hitbox_padding_px": 26,
+    "slice_velocity_threshold_px_s": 320,
+    "toddler_wave_assist_threshold_px_s": 210,
+    "trail_lifetime_ms": 260,
+    "trail_max_width_px": 52,
+    "trail_colors": {
+      "hand_0_left": "#FF5CA8",
+      "hand_1_right": "#22D3EE",
+      "hand_2_coplay_a": "#FFE033",
+      "hand_3_coplay_b": "#4ADE80"
+    },
+    "cursor_assets": {
+      "left": "fx_hand_star_left",
+      "right": "fx_hand_star_right"
+    }
+  },
+  "physics": {
+    "toddler_endless": {
+      "gravity_px_s2": 640,
+      "launch_vy_range_px_s": [
+        -1060,
+        -900
+      ],
+      "launch_vx_range_px_s": [
+        -210,
+        210
+      ],
+      "apex_hang_gravity_scale": 0.68,
+      "apex_hang_vy_band_px_s": 160,
+      "angular_velocity_deg_s": [
+        -75,
+        75
+      ],
+      "fruit_scale": 1.04,
+      "spawn_interval_ms": [
+        1250,
+        1750
+      ],
+      "wave_count_range": [
+        2,
+        3
+      ],
+      "max_simultaneous_fruits": 6
+    },
+    "arcade_60s": {
+      "gravity_px_s2": 820,
+      "launch_vy_range_px_s": [
+        -1180,
+        -980
+      ],
+      "launch_vx_range_px_s": [
+        -280,
+        280
+      ],
+      "apex_hang_gravity_scale": 0.82,
+      "apex_hang_vy_band_px_s": 140,
+      "angular_velocity_deg_s": [
+        -115,
+        115
+      ],
+      "fruit_scale": 0.96,
+      "spawn_interval_ms": [
+        900,
+        1350
+      ],
+      "wave_count_range": [
+        2,
+        4
+      ],
+      "max_simultaneous_fruits": 9,
+      "late_round_ramp_last_15s_spawn_mult": 0.78
+    },
+    "sliced_halves": {
+      "split_impulse_vx_px_s": 175,
+      "split_impulse_vy_px_s": -120,
+      "spin_deg_s": 220,
+      "fade_start_y_px": 960
+    }
+  },
+  "fruits": {
+    "watermelon": {
+      "points": 10,
+      "splash": "fx_splash_red",
+      "sfx": "sfx_slice_juicy",
+      "weight": 22
+    },
+    "banana": {
+      "points": 10,
+      "splash": "fx_splash_yellow",
+      "sfx": "sfx_slice_crunch",
+      "weight": 22
+    },
+    "strawberry": {
+      "points": 10,
+      "splash": "fx_splash_pink",
+      "sfx": "sfx_slice_juicy",
+      "weight": 20
+    },
+    "pineapple": {
+      "points": 15,
+      "splash": "fx_splash_yellow",
+      "sfx": "sfx_slice_crunch",
+      "weight": 18
+    },
+    "orange": {
+      "points": 10,
+      "splash": "fx_splash_orange",
+      "sfx": "sfx_slice_juicy",
+      "weight": 18
+    },
+    "starfruit": {
+      "points": 25,
+      "splash": "fx_splash_rainbow",
+      "sfx": "sfx_starfruit_frenzy",
+      "special": "fruit_shower",
+      "trigger_every_n_slices_toddler": 10,
+      "trigger_chance_arcade": 0.08,
+      "shower_duration_ms": 5000,
+      "shower_spawn_interval_ms": 360,
+      "shower_hazards_suppressed": true
+    }
+  },
+  "modes": {
+    "toddler_endless": {
+      "timer_enabled": false,
+      "hazards_enabled": false,
+      "lose_state_enabled": false,
+      "score_shown": false,
+      "fruit_counter_shown": true
+    },
+    "arcade_60s": {
+      "duration_s": 60,
+      "warning_tick_last_s": 10,
+      "timer_ring_colors": {
+        "normal": "#43C653",
+        "warning_15s": "#FFB72B",
+        "urgent_5s": "#FF4A5A"
+      },
+      "combo": {
+        "window_ms": 340,
+        "min_fruits": 3,
+        "bonus_per_fruit": 5,
+        "callouts": {
+          "3": "JUICY x3!",
+          "4": "SPLASH x4!",
+          "5": "SUPER x5!"
+        },
+        "badge_asset": "fx_combo_burst",
+        "badge_duration_ms": 850
+      },
+      "hazard_stinky_boot": {
+        "enabled": true,
+        "asset": "hazard_stinky_boot",
+        "never_ends_run": true,
+        "score_penalty": -5,
+        "min_score_floor": 0,
+        "spawn_chance_per_wave": 0.24,
+        "max_per_wave": 1,
+        "grace_period_start_s": 6,
+        "hit_wobble_ms": 480,
+        "hit_callout": "BOING! -5",
+        "sfx": "sfx_hazard_boing"
+      },
+      "round_over": {
+        "dim_alpha": 0.52,
+        "card_in_ms": 260,
+        "best_updates_immediately_on_new_best": true,
+        "input_lockout_ms": 750,
+        "wave_hold_confirm_ms": 900
+      }
+    }
+  },
+  "audio": {
+    "master_volume": 1,
+    "bgm_volume": 0.78,
+    "sfx_volume": 1,
+    "duck_bgm_on_frenzy_db": -2.5,
+    "duck_bgm_on_round_over_db": -6,
+    "unlock_prompt": "Wave hands or press OK for sound"
+  }
+}

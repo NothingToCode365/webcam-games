@@ -1,0 +1,303 @@
+{
+  "lives": {
+    "max": 3,
+    "start": 3,
+    "life_loss_on": "big_crash",
+    "big_crash_obstacles": [
+      "obs_snowplow"
+    ],
+    "small_bonk_obstacles": [
+      "obs_pine",
+      "obs_lamp_post",
+      "obs_ice_wall"
+    ],
+    "invuln_ms": 1800,
+    "blink_period_ms": 180,
+    "blink_alpha_low": 0.35,
+    "last_life_pulse_period_ms": 1200,
+    "heart_pickup": {
+      "enabled": true,
+      "value": 1,
+      "cap": 3,
+      "spawn_only_if_lives_below": 3,
+      "first_after_m": 300,
+      "avg_spacing_m": 600,
+      "lane_rule": "coin_line_lane"
+    },
+    "game_over": {
+      "brake_ms": 400,
+      "dim_world_alpha": 0.55,
+      "card_in_ms": 250,
+      "replay_hold_ms": 1000,
+      "input_lockout_ms": 800
+    }
+  },
+  "ramp": {
+    "air_ms": 700,
+    "air_drag": 0,
+    "air_gain": 1.05,
+    "landing_boost": {
+      "mult": 1.3,
+      "duration_ms": 2000,
+      "hold_ms": 1200,
+      "decay_ms": 800
+    },
+    "clean_landing": {
+      "enabled": true,
+      "level_threshold": "abs(theta) < DEAD_ZONE_DEG",
+      "mult": 1.4,
+      "duration_ms": 2200,
+      "hold_ms": 1300,
+      "decay_ms": 900
+    },
+    "boost_burst_fx": {
+      "asset": "fx_boost_burst",
+      "clean_asset": "fx_boost_burst_clean",
+      "pivot": "ground (450, 218) of the 900x280 sprite, aligned with the rider ground point",
+      "layer": "7_fx, drawn before the rider",
+      "duration_ms": 350,
+      "scale_from": 0.6,
+      "scale_to": 1.3,
+      "clean_scale_to": 1.4,
+      "alpha": "1.0 held to 120 ms, then fade to 0 by 350 ms",
+      "ease": "ease-out cubic",
+      "gauge_clearance": "sprite clipped 14 px below the ground point; front edge stays above the tilt gauge top (y 760)"
+    }
+  },
+  "speed_pad": {
+    "boost": {
+      "add": 0.25,
+      "duration_ms": 1500,
+      "hold_ms": 900,
+      "decay_ms": 600
+    },
+    "pad_stack_cap": 1.5,
+    "stacking": "additive per pad, refresh timer",
+    "footprint": {
+      "lane_width": 0.62,
+      "depth_z": 1.1
+    },
+    "hit_lane_margin": 0.12,
+    "spawn": {
+      "first_after_m": 200,
+      "avg_spacing_m": 250,
+      "spacing_range_m": [
+        180,
+        320
+      ],
+      "max_per_400m": 2,
+      "lanes": [
+        -0.6,
+        0,
+        0.6
+      ],
+      "weight_before_ramp_same_lane": 0.45,
+      "ramp_lookahead_m": 60,
+      "before_ramp_m": [
+        25,
+        40
+      ],
+      "weight_on_coin_line": 0.35,
+      "weight_free_lane": 0.2,
+      "min_gap_behind_obstacle_same_lane_m": 15,
+      "never_on_ramp": true
+    }
+  },
+  "speed_model": {
+    "cruise_start": 1,
+    "cruise_max": 1.6,
+    "cruise_note": "relative units; cruise = existing base speed curve over distance",
+    "min_speed_mult_of_cruise_start": 0.3,
+    "boosts": {
+      "ramp_landing": {
+        "mode": "multiplicative",
+        "mult": 1.3,
+        "duration_ms": 2000,
+        "hold_ms": 1200,
+        "decay": "linear"
+      },
+      "ramp_landing_clean": {
+        "mode": "multiplicative",
+        "mult": 1.4,
+        "duration_ms": 2200,
+        "hold_ms": 1300,
+        "decay": "linear",
+        "replaces": "ramp_landing"
+      },
+      "speed_pad": {
+        "mode": "additive_per_stack",
+        "add": 0.25,
+        "stack_cap": 1.5,
+        "duration_ms": 1500,
+        "hold_ms": 900,
+        "decay": "linear"
+      },
+      "rocket": {
+        "mode": "multiplicative",
+        "mult": 1.5,
+        "duration_ms": 3000,
+        "hold_ms": 2000,
+        "decay": "linear",
+        "note": "existing rocket boost; placeholder values, match the prototype"
+      }
+    },
+    "boost_cap": 1.6,
+    "boost_combine": "multiply different sources; same source refreshes its timer (pads add up to stack_cap)",
+    "slowdowns": {
+      "obs_snowplow": 0.35,
+      "obs_ice_wall": 0.5,
+      "obs_pine": 0.55,
+      "obs_lamp_post": 0.6
+    },
+    "bonk_recover_ms": 1500,
+    "bonk_cancels_boosts": true,
+    "max_total_mult": 1.6,
+    "accel_ms": 250,
+    "decel_ms": 400,
+    "air": {
+      "drag": 0,
+      "gain": 1.05
+    },
+    "mph": {
+      "mph_per_unit": 30,
+      "audio_speed01": "clamp((mph - 10) / (max_mph - 10), 0, 1)",
+      "audio_max_mph": 75
+    }
+  },
+  "speed_feel": {
+    "speed01": {
+      "formula": "clamp((mph - 10) / (75 - 10), 0, 1)",
+      "min_mph": 10,
+      "max_mph": 75,
+      "note": "75 = 60 cruise top + boosts, matches audio speed_reference"
+    },
+    "smoothing": {
+      "method": "exponential, frame-rate independent",
+      "formula": "v += (target - v) * (1 - exp(-dt / tau))",
+      "tau_ms_visual": 220,
+      "tau_ms_camera": 300,
+      "note": "all speed-driven values below are eased this way; nothing snaps"
+    },
+    "track_scroll": {
+      "rate_at_speed01_0": 0.55,
+      "rate_at_speed01_1": 1.6,
+      "curve": "linear in speed01",
+      "units": "multiple of the base scroll rate at cruise start",
+      "note": "texture v scroll and world z advance both follow the actual speed, so the ground always matches MPH"
+    },
+    "parallax": {
+      "roadside_objects": 1.0,
+      "snow_banks": 1.0,
+      "bg_far": 0.18,
+      "bg_sky": 0.0,
+      "note": "multiplier on world scroll; far layer stays slow, sky static"
+    },
+    "fov": {
+      "widen_at_top": 0.1,
+      "range": [
+        0.08,
+        0.12
+      ],
+      "curve": "speed01 ^ 1.2",
+      "apply": "FOC_eff = FOC / (1 + widen); HW_eff = HW / (1 + widen)",
+      "note": "smaller focal lengths = wider field of view; at 58 MPH widen is about 9.5%"
+    },
+    "camera_drop_pullback": {
+      "horizon_rise_px_at_top": 14,
+      "view_drop_px_at_top": 10,
+      "rider_scale_at_top": 0.94,
+      "curve": "linear in speed01"
+    },
+    "edge_stretch_motion_blur": {
+      "start_speed01": 0.5,
+      "edge_stretch_max": 0.035,
+      "near_side_blur_px_max": 26,
+      "boost_blur_px_extra": 10,
+      "near_side_rule": "roadside objects with z < 2.6 and |lane_x| > 1.0",
+      "blur_direction": "along screen motion, away from the vanishing point",
+      "curve": "((speed01 - 0.5) / 0.5) ^ 1.3"
+    },
+    "vignette": {
+      "asset": "fx_speed_vignette",
+      "start_speed01": 0.55,
+      "alpha_at_top": 0.45,
+      "boost_alpha_extra": 0.1,
+      "alpha_cap": 0.55,
+      "layer": "8_speedlines, above speed lines, below steering cues and HUD"
+    },
+    "micro_shake": {
+      "start_speed01": 0.85,
+      "amplitude_px_at_top": 2.0,
+      "boost_amplitude_px": 3.0,
+      "frequency_hz": 11,
+      "note": "only near top speed and during boosts; eased in over 300 ms"
+    },
+    "speed_lines": {
+      "existing": "fx_speedline, radial",
+      "count_rule": "0 below 25 MPH, ~30 at 60 MPH, ~70 at 58 MPH boosting (doubled on boost)"
+    },
+    "slipstream": {
+      "assets": [
+        "fx_slipstream_a",
+        "fx_slipstream_b",
+        "fx_slipstream_c"
+      ],
+      "layer": "5b_slipstream: behind Pip, above the track, decals and world sprites; drawn after fx_boost_burst so the burst does not wash them out",
+      "drive": "acceleration, not raw speed",
+      "accel_measure": "accel = (speed - speed_prev) / dt, smoothed over 120 ms; accel01 = clamp(accel / accel_ref, 0, 1)",
+      "accel_ref_mph_per_s": 12,
+      "intensity": "slip = max(accel01, flare, residual)",
+      "flare_events": {
+        "ramp_landing_boost": 1.0,
+        "clean_landing": 1.0,
+        "speed_pad": 0.85,
+        "rocket_boost": 1.0
+      },
+      "flare_hold_ms": 150,
+      "fade_ms_when_steady": 400,
+      "residual_at_top_speed": {
+        "max_alpha_factor": 0.18,
+        "curve": "0 below speed01 0.7, linear to 0.18 at 1.0"
+      },
+      "spawn": {
+        "per_side": "1 + round(3 * slip) streaks (1..4)",
+        "lanes_beside_rider": [
+          0.47,
+          0.62,
+          0.78,
+          0.95
+        ],
+        "lane_units_from_rider_centre": "offset added to rider lane_x, mirrored left/right",
+        "head_depth": "rider z + 0.02..0.12",
+        "respawn_interval_ms": 90,
+        "variant_weights": {
+          "fx_slipstream_a": 0.45,
+          "fx_slipstream_b": 0.3,
+          "fx_slipstream_c": 0.25
+        }
+      },
+      "length": {
+        "depth_span_z": "0.35 + 0.35 * slip (head to tail, toward camera)",
+        "scale_with_speed": "x (0.8 + 0.4 * speed01)"
+      },
+      "width": {
+        "px_at_rider_depth": "10 to 18, thinner outer streaks"
+      },
+      "alpha": {
+        "max": 0.95,
+        "formula": "alpha = slip * per-streak factor (1.0, 0.9, 0.85, 0.6 inner to outer)",
+        "fade_in_ms": 60
+      },
+      "lifetime_ms": "260 + 160 * slip; streaks slide backward (toward camera) along the chute-parallel line and fade out over the last 40%",
+      "orientation": "each streak lies along the screen line from the vanishing point through its lane, so it stays parallel to the chute edges; sprite head points toward the vanishing point",
+      "sound": "sfx_accel_whoosh with the flare"
+    }
+  },
+  "decisions": {
+    "decided_by": "user",
+    "life_loss_on": "big_crash (locked): only big crashes cost a heart; small bonks never do",
+    "heart_pickup": "keep",
+    "clean_landing_bonus": "keep",
+    "boost_burst": "redesigned as a snow-ring burst (fx_boost_burst / fx_boost_burst_clean)"
+  }
+}

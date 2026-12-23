@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "title": "Pass the Banana - Monkey Moves Family Relay AR gameplay tunables",
+  "universe": "Messy Monkeys",
+  "hub": "Monkey Moves",
+  "game": "Pass the Banana",
+  "design_frame": [
+    1920,
+    1080
+  ],
+  "safe_zones": {
+    "tv_overscan_percent": 5,
+    "action_safe_px": {
+      "x": 96,
+      "y": 54,
+      "w": 1728,
+      "h": 972
+    },
+    "title_safe_px": {
+      "x": 192,
+      "y": 108,
+      "w": 1536,
+      "h": 864
+    }
+  },
+  "player_colors": {
+    "P1": "#FF6F61",
+    "P2": "#4FB3F6",
+    "P3": "#FFD166",
+    "P4": "#4ADE80"
+  },
+  "perspective_track": {
+    "vanishing_point_px": [
+      960,
+      560
+    ],
+    "far_edge_y_px": 640,
+    "action_line_y_px": 950,
+    "action_line_y_normalized": 0.8796,
+    "action_line_strip_y_px": [
+      928,
+      972
+    ],
+    "near_edge_y_px": 1080,
+    "lane_edges_at_near_px": [
+      150,
+      690,
+      1230,
+      1770
+    ],
+    "lane_edges_at_action_line_px": [
+      352.5,
+      757.5,
+      1162.5,
+      1567.5
+    ],
+    "lane_centers_at_action_line_px": {
+      "left": 555,
+      "center": 960,
+      "right": 1365
+    },
+    "lane_width_at_action_line_px": 405,
+    "lunge_pads_px": {
+      "left": [
+        555,
+        950
+      ],
+      "right": [
+        1365,
+        950
+      ],
+      "hit_radius_x_px": 195
+    },
+    "handoff_zone_px": {
+      "center": [
+        960,
+        950
+      ],
+      "box_width_px": 560,
+      "box_height_px": 220
+    },
+    "obstacle_scale_formula": "scale = depth(baseline_y) * 0.92; depth(y) = (y - 560) / (1080 - 560)",
+    "spawn_baseline_y_px": 640,
+    "fade_in_to_y_px": 680,
+    "despawn_baseline_y_px": 1070
+  },
+  "relay_structure": {
+    "supported_players": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "leg_distance_m": 100,
+    "target_leg_duration_s": {
+      "toddler_easy": 12,
+      "family_standard": 11
+    },
+    "max_speed_m_per_s": {
+      "toddler_easy": 12.5,
+      "family_standard": 13.5
+    },
+    "gentle_floor_creep_m_per_s": {
+      "toddler_easy": 2.2,
+      "family_standard": 0.6,
+      "note": "In Toddler Easy, any gentle wiggle or bounce keeps the banana meter moving forward so little kids never feel stuck."
+    }
+  },
+  "cadence_and_lunge_thresholds": {
+    "toddler_easy": {
+      "run_in_place_min_steps_per_sec": 1.2,
+      "arm_pump_counts_as_step": true,
+      "arm_pump_vertical_delta_norm": 0.045,
+      "knee_lift_delta_norm": 0.035,
+      "step_distance_m": 2.4,
+      "lunge_pad_interval_s": 3.4,
+      "lunge_pad_active_window_s": 2.6,
+      "lunge_pad_boost_m": 11,
+      "lunge_pad_speed_mult": 1.25,
+      "lunge_pad_speed_duration_s": 1.4
+    },
+    "family_standard": {
+      "run_in_place_min_steps_per_sec": 2,
+      "arm_pump_counts_as_step": true,
+      "arm_pump_vertical_delta_norm": 0.065,
+      "knee_lift_delta_norm": 0.055,
+      "step_distance_m": 2,
+      "lunge_pad_interval_s": 2.8,
+      "lunge_pad_active_window_s": 2,
+      "lunge_pad_boost_m": 9,
+      "lunge_pad_speed_mult": 1.3,
+      "lunge_pad_speed_duration_s": 1.2
+    }
+  },
+  "barriers": {
+    "toddler_easy": {
+      "spawn_interval_s": 3.8,
+      "travel_time_s": 2.2,
+      "max_simultaneous": 1,
+      "bonk_speed_mult": 0.72,
+      "bonk_slowdown_s": 0.85,
+      "clean_dodge_bonus_m": 3,
+      "costs_life": false
+    },
+    "family_standard": {
+      "spawn_interval_s": 2.7,
+      "travel_time_s": 1.75,
+      "max_simultaneous": 1,
+      "bonk_speed_mult": 0.58,
+      "bonk_slowdown_s": 1.15,
+      "clean_dodge_bonus_m": 2.5,
+      "costs_life": false
+    }
+  },
+  "handoff_transition": {
+    "countdown_banner_lead_s": 0.5,
+    "step_in_dwell_s": 0.45,
+    "wave_to_grab_enabled": true,
+    "wave_wrist_above_shoulder_norm": 0.08,
+    "wave_horizontal_swing_norm": 0.07,
+    "smooth_handoff_window_s": 3,
+    "auto_assist_timeout_s": 6.5,
+    "note": "Timer pauses cleanly during hand-off celebration after smooth_handoff_window_s or auto-starts at 6.5 s so toddlers are never rushed."
+  },
+  "team_fit_points_formula": {
+    "base_completion_points_per_player": 120,
+    "time_bonus": "max(0, round((target_total_s - actual_total_s) * 12)) where target_total_s = 14.0 * num_players",
+    "clean_dodge_points": 15,
+    "lunge_pad_hit_points": 20,
+    "smooth_handoff_bonus_points": 35,
+    "toddler_cheer_floor_points": 100
+  }
+}
