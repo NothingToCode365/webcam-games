@@ -28,7 +28,7 @@ pnpm dev        # http://localhost:5174/  (allowed host: webcam2.azizhome.net)
 - `src/game/config.ts`: every tunable threshold (steering zones, timings, speeds, spawning).
 - `src/game/`: pure logic: steering, gestures, flow state machine, projection, rider,
   speed, seeded spawner, collision against manifest hitboxes, score, simulation.
-- `src/tracking/`, `camera.ts`, `network.ts`, `layout.ts`, `stage.ts`: reused from Messy Monkeys.
+- `src/tracking/`, `camera.ts`, `layout.ts`, `stage.ts`: reused from Messy Monkeys. Same-origin fetch/XHR guard comes from `@webcam-games/net`.
 - `src/render/`: Pixi ground, world billboards, rider.
 - `src/ui/`: HUD in atomic design (atoms, molecules, organisms, overlays).
-- `public/art/sled/`: Designer's kit. `public/fonts/`: self-hosted fonts. `public/mediapipe/`: WASM and model.
+- `public/art/sled/`: Designer's kit. `public/fonts/`: self-hosted fonts. WASM and model come from `@webcam-games/mediapipe-assets` and are served at `/mediapipe/`.

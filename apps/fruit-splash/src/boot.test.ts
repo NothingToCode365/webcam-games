@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cameraBanner, resolveBootMode, type CameraResult, type CameraSource } from "./boot.ts";
-import { isSameOrigin } from "./network.ts";
+import { isSameOrigin } from "@webcam-games/net";
 
 function source(result: CameraResult, calls = { n: 0 }): CameraSource & { calls: { n: number } } {
   return { calls, request: async () => { calls.n++; return result; } };

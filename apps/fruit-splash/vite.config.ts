@@ -1,7 +1,9 @@
+import { mediapipeAssets } from "@webcam-games/mediapipe-assets/vite";
 import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
+  plugins: [mediapipeAssets()],
   // Relative asset URLs so the static dist/ works when Caddy serves it at the
   // root of fruit.azizhome.net (or from any sub-path).
   base: "./",

@@ -2,7 +2,7 @@
 
 pnpm workspace monorepo for the AzizHome webcam games at [games.azizhome.net](https://games.azizhome.net).
 
-Each game lives in `apps/` as its own Vite + TypeScript package. Shared webcam, MediaPipe, and UI utilities will go in `packages/` when they are extracted.
+Each game lives in `apps/` as its own Vite + TypeScript package. Shared MediaPipe assets and the same-origin network guard live in `packages/`.
 
 ## Games
 
@@ -68,8 +68,9 @@ pnpm typecheck                  # tsc --noEmit in every package
 ## Layout
 
 ```
-apps/                 # one package per game
-packages/             # shared libraries (empty for now)
+apps/                      # one package per game
+packages/mediapipe-assets  # shared pose model and WASM, served at /mediapipe/
+packages/net               # shared same-origin fetch/XHR guard
 pnpm-workspace.yaml
 package.json
 ```

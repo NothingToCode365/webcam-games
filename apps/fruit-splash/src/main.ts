@@ -11,7 +11,7 @@ import { FruitSplashSim, type SimEvent } from "./game/sim.ts";
 import { BestScoreStore } from "./game/storage.ts";
 import { TUNABLES } from "./game/tunables.ts";
 import { attachMouse, MousePointer } from "./input/mouse.ts";
-import { installSameOriginGuard } from "./network.ts";
+import { installSameOriginGuard } from "@webcam-games/net";
 import { BootFeedbackLayer, ComboLayer } from "./render/arcade-fx.ts";
 import { loadArt, loadFonts } from "./render/assets.ts";
 import { SplashLayer, TrailLayer } from "./render/effects.ts";

@@ -20,6 +20,8 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "1.4.0",
     "@pixi/sound": "6.2.0",
+    "@webcam-games/mediapipe-assets": "workspace:*",
+    "@webcam-games/net": "workspace:*",
     "pixi.js": "8.23.0"
   }
 }

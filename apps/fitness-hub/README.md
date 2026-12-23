@@ -5,7 +5,7 @@ Live-camera AR fitness hub for the TV (Messy Monkeys). Local git repo only, no r
 ## MESSY-19 (F-1): app shell, live-camera AR stage and hub routing
 
 - Toolchain mirrors Fruit Splash: pnpm, Vite 8, Vitest 5, TypeScript 7, PixiJS 8.23.0, @mediapipe/tasks-vision 1.4.0, @pixi/sound 6.2.0.
-- public/mediapipe/: self-hosted WASM runtime and pose_landmarker_lite.task (used by F-2). Nothing loads from a CDN; src/network.ts refuses cross-origin fetch/XHR.
+- Shared `@webcam-games/mediapipe-assets` supplies the self-hosted WASM runtime and pose_landmarker_lite.task at `mediapipe/` (used by F-2). Nothing loads from a CDN; `@webcam-games/net` refuses cross-origin fetch/XHR.
 - src/stage/layout.ts: 1920x1080 letterbox math, TV safe margins (action safe 96,54 / title safe 192,108), floor perspective (vanishing point 960,560; depth linear in y), camera-frame -> stage mapping for object-fit: cover with mirroring.
 - src/stage/ar-stage.ts: letterboxed frame holding the mirrored, full-bleed <video> (scaleX(-1), object-fit: cover), a simulated living-room backdrop (inline SVG) when the webcam is skipped, and a transparent PixiJS canvas on top. Layers: ar, view, chrome. ?debug=1 draws safe margins, floor horizon and perspective track guides.
 - src/camera.ts, src/boot.ts: getUserMedia with insecure / denied / no-camera banners pointing at https://fitness.azizhome.net and ?input=keyboard.

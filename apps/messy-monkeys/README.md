@@ -25,7 +25,7 @@ If the camera is denied or missing, the page stays on the enclosure: a pale glas
 
 ## Model and WASM
 
-Both live in `public/mediapipe/` and are copied into `dist/mediapipe/` by the build. Paths the page requests:
+Both live in `packages/mediapipe-assets/mediapipe/` and are copied into `dist/mediapipe/` by the build. Paths the page requests:
 
 - `/mediapipe/vision_wasm_internal.js`
 - `/mediapipe/vision_wasm_internal.wasm`

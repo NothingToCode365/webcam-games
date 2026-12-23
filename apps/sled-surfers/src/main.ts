@@ -3,7 +3,7 @@ import { BrowserCamera } from "./camera.ts";
 import { cameraBannerText, resolveBootMode, type BootMode } from "./boot.ts";
 import { devOptions } from "./dev.ts";
 import { fit16x9 } from "./layout.ts";
-import { installSameOriginGuard } from "./network.ts";
+import { installSameOriginGuard } from "@webcam-games/net";
 import { mountStage } from "./stage.ts";
 import { LocalPoseDetector } from "./tracking/pose-landmarker.ts";
 import { TrackingSession } from "./tracking/session.ts";

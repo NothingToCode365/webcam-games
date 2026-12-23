@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { installSameOriginGuard, isSameOrigin } from "./network.ts";
+import { installSameOriginGuard, isSameOrigin } from "@webcam-games/net";
 
 describe("same-origin requests", () => {
   const origin = "https://webcam.azizhome.net";

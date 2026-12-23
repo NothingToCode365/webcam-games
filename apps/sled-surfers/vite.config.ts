@@ -1,7 +1,9 @@
+import { mediapipeAssets } from "@webcam-games/mediapipe-assets/vite";
 import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
 export default defineConfig({
+  plugins: [mediapipeAssets()],
   server: {
     host: "0.0.0.0",
     port: 5174,

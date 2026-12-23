@@ -5,7 +5,7 @@ import { fixturePoseFromSearch } from "./game/fixture-pose.ts";
 import { BrowserCamera } from "./camera.ts";
 import { isDebugEnabled } from "./debug.ts";
 import { DebugSkeleton } from "./debug-skeleton.ts";
-import { installSameOriginGuard } from "./network.ts";
+import { installSameOriginGuard } from "@webcam-games/net";
 import { mountStage } from "./stage.ts";
 import { LocalPoseDetector } from "./tracking/pose-landmarker.ts";
 import { TrackingSession } from "./tracking/session.ts";

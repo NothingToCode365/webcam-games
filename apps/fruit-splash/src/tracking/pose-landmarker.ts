@@ -1,7 +1,7 @@
 import { PoseLandmarker, type NormalizedLandmark } from "@mediapipe/tasks-vision";
 import type { Landmark, MultiPoseDetector, RawMultiPose } from "./types.ts";
 
-/** Served from public/mediapipe. No CDN at runtime. Relative so it works under any base path. */
+/** Served from mediapipe/. No CDN at runtime. Relative so it works under any base path. */
 const fileset = {
   wasmLoaderPath: "mediapipe/vision_wasm_internal.js",
   wasmBinaryPath: "mediapipe/vision_wasm_internal.wasm",

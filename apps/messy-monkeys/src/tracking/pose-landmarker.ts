@@ -4,7 +4,7 @@ import {
 } from "@mediapipe/tasks-vision";
 import type { Landmark, PoseDetector, RawPose } from "./types.ts";
 
-/** Served from public/mediapipe. No CDN at runtime. */
+/** Served from /mediapipe. No CDN at runtime. */
 const WASM_LOADER = "/mediapipe/vision_wasm_internal.js";
 const WASM_BINARY = "/mediapipe/vision_wasm_internal.wasm";
 const MODEL = "/mediapipe/pose_landmarker_lite.task";

@@ -19,7 +19,7 @@ import { isDifficulty, type Difficulty } from "./games/jungle-dodge/tunables.ts"
 import { GameRegistry } from "./hub/registry.ts";
 import { Router, routeToHash, windowHashHost } from "./hub/router.ts";
 import { HubShell } from "./hub/shell.ts";
-import { installSameOriginGuard } from "./network.ts";
+import { installSameOriginGuard } from "@webcam-games/net";
 import { mountArStage } from "./stage/ar-stage.ts";
 import { PoseDebugOverlay } from "./tracking/debug-overlay.ts";
 import { Fixture2pPoseDetector, FixturePoseDetector } from "./tracking/fixtures.ts";

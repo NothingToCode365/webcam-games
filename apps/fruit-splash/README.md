@@ -5,7 +5,7 @@ Toddler-friendly webcam hand-slicing TV game (Messy Monkeys picture-book style).
 ## MESSY-46 (FS-1): scaffold, stage, camera, dev harness
 
 - Toolchain mirrors Sled Surfers: pnpm, Vite 8, Vitest 5, TypeScript 7, PixiJS 8.23.0, @mediapipe/tasks-vision 1.4.0, @pixi/sound 6.2.0.
-- `public/mediapipe/` holds the WASM runtime and `pose_landmarker_lite.task`; nothing loads from a CDN. `src/network.ts` refuses cross-origin fetch/XHR.
+- Shared `@webcam-games/mediapipe-assets` supplies the WASM runtime and `pose_landmarker_lite.task` at `mediapipe/`; nothing loads from a CDN. `@webcam-games/net` refuses cross-origin fetch/XHR.
 - `src/layout.ts`: pure 1920x1080 letterbox math (scale, offsets, screen/stage conversion).
 - `src/stage.ts`: PixiJS Application filling the window, root container scaled and centred.
 - `src/camera.ts`, `src/boot.ts`: getUserMedia with insecure / denied / no-camera states and banner text.
